@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;color:rgb(24,22,40);background:#fff}
+  a{color:rgb(124,91,192);text-decoration:none}
+  ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:rgb(223,223,223);border-radius:20px}
+  .primary:hover{filter:brightness(0.96)}
+  .ghost:hover{background:rgb(245,245,247)}
+  .qcard{transition:transform .15s,box-shadow .18s;}
+  .qcard:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgb(228,228,232),0 12px 30px rgba(11,9,32,0.08);}
+  .opt{transition:box-shadow .13s,background .13s,transform .1s;}
+  .opt:hover{background:rgb(249,248,252);}
+  .opt:active{transform:scale(0.996);}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes pop{from{opacity:0;transform:scale(0.92)}to{opacity:1;transform:scale(1)}}
+</style>
+</helmet>
+<div style="display:flex;min-height:100vh;width:100%;background:#fff;">
+  <dc-import name="Sidebar" active="Quiz" hint-size="320px,100vh" style="flex:none;"></dc-import>
+
+  <main style="flex:1;min-width:0;background:rgb(245,245,246);box-shadow:inset 1px 0 0 rgb(218,218,218);padding:44px clamp(26px,3.4vw,52px) 64px;">
+
+    <!-- ===== LIST ===== -->
+    <sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+      <div style="animation:fadeUp .3s ease both;">
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+          <div style="width:52px;height:52px;flex:none;border-radius:15px;background:linear-gradient(135deg,rgb(138,56,245),rgb(74,45,132));display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 20px rgba(101,70,162,0.3);">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9.2a3 3 0 0 1 5.8 1c0 2-2.9 2.6-2.9 3.8"/><line x1="12" y1="17.4" x2="12.01" y2="17.4"/></svg>
+          </div>
+          <div>
+            <h1 style="font-size:30px;font-weight:700;letter-spacing:-0.05em;line-height:1;">Quiz</h1>
+            <p style="font-size:13.5px;letter-spacing:-0.03em;color:rgb(120,118,132);margin-top:6px;">Test your knowledge, earn points, and climb the leaderboard.</p>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:26px;">
+          <sc-for list="{{ statCards }}" as="s" hint-placeholder-count="3">
+            <div style="border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px rgb(230,230,233);padding:18px 20px;">
+              <div style="font-size:26px;font-weight:800;letter-spacing:-0.05em;color:{{ s.color }};">{{ s.value }}</div>
+              <div style="font-size:12.5px;letter-spacing:-0.02em;color:rgb(120,118,132);margin-top:3px;">{{ s.label }}</div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;">
+          <sc-for list="{{ quizCards }}" as="q" hint-placeholder-count="3">
+            <div class="qcard" style="border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px rgb(230,230,233);padding:24px 26px;display:flex;flex-direction:column;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;">
+                <span style="font-size:11px;font-weight:600;letter-spacing:0.06em;color:rgb(120,118,132);background:rgb(245,245,247);padding:5px 11px;border-radius:999px;text-transform:uppercase;">{{ q.course }}</span>
+                <span style="{{ q.diffStyle }}">{{ q.difficulty }}</span>
+              </div>
+              <div style="font-size:19px;font-weight:700;letter-spacing:-0.04em;line-height:1.2;color:rgb(24,22,40);">{{ q.title }}</div>
+              <div style="display:flex;align-items:center;gap:16px;margin-top:14px;font-size:12.5px;letter-spacing:-0.02em;color:rgb(120,118,132);">
+                <span style="display:inline-flex;align-items:center;gap:6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>{{ q.count }} questions</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg>{{ q.minutes }} min</span>
+              </div>
+              <div style="height:1px;background:rgb(238,238,240);margin:18px 0 16px;"></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                <div style="display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;letter-spacing:-0.03em;color:rgb(124,91,192);"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 15 9l7 .6-5.3 4.6L18.3 21 12 17.3 5.7 21l1.6-6.8L2 9.6 9 9z"/></svg>{{ q.points }} pts</div>
+                <sc-if value="{{ q.done }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <span style="font-size:13px;font-weight:600;letter-spacing:-0.02em;color:rgb(28,140,80);">{{ q.scoreLabel }}</span>
+                    <button class="ghost" onClick="{{ q.onStart }}" style="font-family:inherit;font-size:13px;font-weight:600;letter-spacing:-0.03em;color:rgb(40,38,55);background:#fff;box-shadow:inset 0 0 0 1px rgb(226,226,230);border:none;padding:9px 16px;border-radius:9px;cursor:pointer;transition:background .12s;">Retake</button>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ q.avail }}" hint-placeholder-val="{{ true }}">
+                  <button class="primary" onClick="{{ q.onStart }}" style="display:inline-flex;align-items:center;gap:7px;font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:-0.03em;color:#fff;background:rgb(138,56,245);border:none;padding:10px 18px;border-radius:10px;cursor:pointer;transition:filter .12s;">Start quiz<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+                </sc-if>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ===== ATTEMPT ===== -->
+    <sc-if value="{{ isAttempt }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:860px;margin:0 auto;animation:fadeUp .3s ease both;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px;">
+          <div>
+            <button class="ghost" onClick="{{ onExit }}" style="display:inline-flex;align-items:center;gap:7px;font-family:inherit;font-size:13px;font-weight:600;letter-spacing:-0.03em;color:rgb(90,88,105);background:transparent;border:none;padding:6px 0;cursor:pointer;margin-bottom:8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Exit quiz</button>
+            <div style="font-size:22px;font-weight:700;letter-spacing:-0.05em;">{{ quizTitle }}</div>
+          </div>
+          <div style="{{ timerStyle }}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
+            {{ timeLabel }}
+          </div>
+        </div>
+
+        <div style="height:8px;border-radius:999px;background:rgb(233,233,236);overflow:hidden;margin-bottom:8px;">
+          <div style="height:100%;width:{{ progressPct }}%;border-radius:999px;background:linear-gradient(90deg,rgb(138,56,245),rgb(74,45,180));transition:width .3s ease;"></div>
+        </div>
+        <div style="font-size:12.5px;letter-spacing:-0.02em;color:rgb(120,118,132);margin-bottom:20px;">Question {{ qIndex }} of {{ qTotal }}</div>
+
+        <div style="border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px rgb(230,230,233);padding:30px 32px;">
+          <div style="font-size:20px;font-weight:600;letter-spacing:-0.03em;line-height:1.4;color:rgb(24,22,40);text-wrap:pretty;">{{ questionText }}</div>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:24px;">
+            <sc-for list="{{ options }}" as="o" hint-placeholder-count="4">
+              <button class="opt" onClick="{{ o.onClick }}" style="{{ o.style }}">
+                <span style="{{ o.keyStyle }}">{{ o.key }}</span>
+                <span style="flex:1;text-align:left;font-size:15px;letter-spacing:-0.02em;color:rgb(30,28,45);">{{ o.text }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;">
+          <button class="ghost" onClick="{{ onPrev }}" style="{{ prevStyle }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Previous</button>
+          <div style="display:flex;gap:8px;">
+            <sc-for list="{{ navDots }}" as="d" hint-placeholder-count="5">
+              <button onClick="{{ d.onClick }}" style="{{ d.style }}">{{ d.n }}</button>
+            </sc-for>
+          </div>
+          <sc-if value="{{ isLast }}" hint-placeholder-val="{{ false }}">
+            <button class="primary" onClick="{{ onSubmit }}" style="display:inline-flex;align-items:center;gap:7px;font-family:inherit;font-size:14px;font-weight:600;letter-spacing:-0.03em;color:#fff;background:rgb(34,170,94);border:none;padding:11px 22px;border-radius:11px;cursor:pointer;transition:filter .12s;">Submit quiz<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button>
+          </sc-if>
+          <sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}">
+            <button class="primary" onClick="{{ onNext }}" style="display:inline-flex;align-items:center;gap:7px;font-family:inherit;font-size:14px;font-weight:600;letter-spacing:-0.03em;color:#fff;background:rgb(138,56,245);border:none;padding:11px 22px;border-radius:11px;cursor:pointer;transition:filter .12s;">Next<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ===== RESULT ===== -->
+    <sc-if value="{{ isResult }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:760px;margin:0 auto;animation:fadeUp .3s ease both;">
+        <div style="border-radius:24px;background:linear-gradient(150deg,rgb(171,142,220),rgb(124,91,192) 55%,rgb(74,45,132));padding:40px;text-align:center;color:#fff;box-shadow:0 20px 44px rgba(101,70,162,0.32);animation:pop .35s ease both;">
+          <div style="font-size:14px;font-weight:600;letter-spacing:0.06em;opacity:0.9;">{{ quizTitle }}</div>
+          <div style="font-size:66px;font-weight:800;letter-spacing:-0.06em;line-height:1;margin-top:14px;">{{ scorePct }}%</div>
+          <div style="font-size:16px;letter-spacing:-0.02em;opacity:0.92;margin-top:8px;">{{ resultHeadline }}</div>
+          <div style="display:flex;justify-content:center;gap:34px;margin-top:26px;">
+            <div><div style="font-size:24px;font-weight:800;letter-spacing:-0.04em;">{{ correctCount }}/{{ qTotal }}</div><div style="font-size:12px;opacity:0.82;margin-top:2px;">correct</div></div>
+            <div><div style="font-size:24px;font-weight:800;letter-spacing:-0.04em;">+{{ earned }}</div><div style="font-size:12px;opacity:0.82;margin-top:2px;">points</div></div>
+            <div><div style="font-size:24px;font-weight:800;letter-spacing:-0.04em;">{{ timeTaken }}</div><div style="font-size:12px;opacity:0.82;margin-top:2px;">time</div></div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:20px;">
+          <button class="primary" onClick="{{ onRetake }}" style="flex:1;font-family:inherit;font-size:14px;font-weight:600;letter-spacing:-0.03em;color:#fff;background:rgb(138,56,245);border:none;padding:13px;border-radius:12px;cursor:pointer;transition:filter .12s;">Retake quiz</button>
+          <button class="ghost" onClick="{{ onExit }}" style="flex:1;font-family:inherit;font-size:14px;font-weight:600;letter-spacing:-0.03em;color:rgb(40,38,55);background:#fff;box-shadow:inset 0 0 0 1px rgb(226,226,230);border:none;padding:13px;border-radius:12px;cursor:pointer;transition:background .12s;">Back to quizzes</button>
+        </div>
+
+        <div style="font-size:12px;font-weight:600;letter-spacing:0.1em;color:rgb(160,166,180);margin:28px 2px 14px;">REVIEW</div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <sc-for list="{{ review }}" as="r" hint-placeholder-count="4">
+            <div style="border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px rgb(230,230,233);padding:20px 22px;">
+              <div style="display:flex;align-items:flex-start;gap:12px;">
+                <span style="{{ r.markStyle }}">{{ r.markEl }}</span>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-size:15px;font-weight:600;letter-spacing:-0.03em;color:rgb(24,22,40);line-height:1.4;">{{ r.q }}</div>
+                  <div style="font-size:13.5px;letter-spacing:-0.02em;margin-top:8px;color:{{ r.yourColor }};">Your answer: {{ r.your }}</div>
+                  <sc-if value="{{ r.showCorrect }}" hint-placeholder-val="{{ false }}">
+                    <div style="font-size:13.5px;letter-spacing:-0.02em;margin-top:3px;color:rgb(28,140,80);">Correct answer: {{ r.correct }}</div>
+                  </sc-if>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1000}}">
+class Component extends DCLogic {
+  state = { view:"list", quizId:null, current:0, answers:{}, timeLeft:0, elapsed:0 };
+
+  quizzes(){
+    return [
+      { id:"ml", title:"Foundations of Machine Learning", course:"Intro to AI", difficulty:"Medium", minutes:10, points:50,
+        questions:[
+          { q:"Which of these is a supervised learning task?", options:["Clustering customers by behaviour","Predicting house prices from features","Reducing image dimensions","Grouping news articles by topic"], answer:1 },
+          { q:"What does 'overfitting' mean?", options:["The model is too simple to learn patterns","The model performs well on training but poorly on new data","The model trains too slowly","The dataset is too small"], answer:1 },
+          { q:"Which metric is used for classification accuracy on imbalanced data?", options:["Mean squared error","R-squared","F1 score","Euclidean distance"], answer:2 },
+          { q:"A validation set is primarily used to…", options:["Train the final model","Tune hyperparameters and check generalisation","Store test labels","Increase training data"], answer:1 },
+          { q:"Gradient descent minimises…", options:["The learning rate","The number of features","A loss function","The batch size"], answer:2 },
+        ] },
+      { id:"py", title:"Python for AI Essentials", course:"Intro to Programming", difficulty:"Easy", minutes:8, points:40, done:true, best:3,
+        questions:[
+          { q:"Which data structure is ordered and mutable?", options:["tuple","set","list","frozenset"], answer:2 },
+          { q:"What does 'len([1,2,3])' return?", options:["2","3","4","Error"], answer:1 },
+          { q:"NumPy is mainly used for…", options:["Web servers","Numerical arrays and math","Styling UIs","Database queries"], answer:1 },
+          { q:"Which keyword defines a function?", options:["func","def","function","lambda only"], answer:1 },
+        ] },
+      { id:"la", title:"Linear Algebra Basics", course:"Mathematic II", difficulty:"Medium", minutes:9, points:45,
+        questions:[
+          { q:"The dot product of two orthogonal vectors is…", options:["1","Their magnitude","0","Undefined"], answer:2 },
+          { q:"A matrix is invertible only if its determinant is…", options:["Zero","Non-zero","Positive","An integer"], answer:1 },
+          { q:"Multiplying a 2×3 by a 3×4 matrix gives a…", options:["2×4 matrix","3×3 matrix","4×2 matrix","Not defined"], answer:0 },
+          { q:"Eigenvectors of a matrix are vectors that…", options:["Sum to zero","Only change scale under the transform","Are always unit length","Rotate 90°"], answer:1 },
+        ] },
+    ];
+  }
+  active(){ return this.quizzes().find(q=>q.id===this.state.quizId); }
+
+  startTimer(){ this.clearTimer(); this.timer = setInterval(()=>{
+    const t = this.state.timeLeft - 1;
+    this.setState({ timeLeft: t<0?0:t, elapsed: this.state.elapsed+1 });
+    if (t<=0){ this.clearTimer(); this.submit(); }
+  }, 1000); }
+  clearTimer(){ if (this.timer){ clearInterval(this.timer); this.timer=null; } }
+  componentWillUnmount(){ this.clearTimer(); }
+
+  start(id){
+    const q = this.quizzes().find(x=>x.id===id);
+    this.setState({ view:"attempt", quizId:id, current:0, answers:{}, timeLeft:q.minutes*60, elapsed:0 });
+    this.startTimer();
+  }
+  submit(){ this.clearTimer(); this.setState({ view:"result" }); }
+  exit(){ this.clearTimer(); this.setState({ view:"list", quizId:null }); }
+
+  mmss(s){ const m=Math.floor(s/60), r=s%60; return m+":"+String(r).padStart(2,"0"); }
+  mark(ok){ const R=React.createElement; const a={width:14,height:14,viewBox:"0 0 24 24",fill:"none",stroke:"#fff",strokeWidth:2.6,strokeLinecap:"round",strokeLinejoin:"round"};
+    return ok ? R("svg",a,R("polyline",{key:0,points:"20 6 9 17 4 12"})) : R("svg",a,R("line",{key:0,x1:18,y1:6,x2:6,y2:18}),R("line",{key:1,x1:6,y1:6,x2:18,y2:18})); }
+
+  renderVals(){
+    const v = this.state.view;
+    const diffStyle = (d)=>{ const c = d==="Easy"?["rgb(28,140,80)","rgba(34,170,94,0.12)"]: d==="Medium"?["rgb(176,120,20)","rgba(230,160,30,0.14)"]:["rgb(200,55,55)","rgba(226,71,71,0.1)"];
+      return `font-size:11px;font-weight:600;letter-spacing:-0.01em;color:${c[0]};background:${c[1]};padding:5px 11px;border-radius:999px;`; };
+
+    // list
+    const qs = this.quizzes();
+    const quizCards = qs.map(q=>({
+      title:q.title, course:q.course, difficulty:q.difficulty, diffStyle:diffStyle(q.difficulty),
+      count:q.questions.length, minutes:q.minutes, points:q.points,
+      done:!!q.done, avail:!q.done, scoreLabel: q.done ? `Best ${q.best}/${q.questions.length}` : "",
+      onStart:()=>this.start(q.id),
+    }));
+    const statCards = [
+      { value:qs.length, label:"quizzes available", color:"rgb(124,91,192)" },
+      { value:"82%", label:"average score", color:"rgb(28,140,80)" },
+      { value:"7", label:"day streak", color:"rgb(200,110,50)" },
+    ];
+
+    const base = { isList:v==="list", isAttempt:v==="attempt", isResult:v==="result", statCards, quizCards };
+    if (v==="list") return base;
+
+    const quiz = this.active();
+    const total = quiz.questions.length;
+    const cur = this.state.current;
+    const qObj = quiz.questions[cur];
+    const ans = this.state.answers;
+
+    // scoring
+    let correct = 0;
+    quiz.questions.forEach((qq,i)=>{ if (ans[i]===qq.answer) correct++; });
+    const pct = Math.round((correct/total)*100);
+    const earned = Math.round((correct/total)*quiz.points);
+
+    if (v==="attempt"){
+      const letters = ["A","B","C","D","E"];
+      const options = qObj.options.map((t,i)=>{
+        const sel = ans[cur]===i;
+        return { text:t, key:letters[i],
+          onClick:()=>this.setState({ answers:{ ...ans, [cur]:i } }),
+          style:`display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:none;cursor:pointer;border-radius:13px;padding:15px 17px;background:${sel?"rgb(245,242,252)":"#fff"};box-shadow:inset 0 0 0 ${sel?"1.6px rgb(124,91,192)":"1px rgb(228,228,232)"};`,
+          keyStyle:`width:30px;height:30px;flex:none;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:${sel?"#fff":"rgb(120,118,132)"};background:${sel?"rgb(124,91,192)":"rgb(244,244,246)"};` };
+      });
+      const navDots = quiz.questions.map((_,i)=>{
+        const answered = ans[i]!==undefined, isc = i===cur;
+        return { n:i+1, onClick:()=>this.setState({ current:i }),
+          style:`width:34px;height:34px;border:none;cursor:pointer;border-radius:10px;font-family:inherit;font-size:13px;font-weight:600;transition:all .12s;color:${isc?"#fff":answered?"rgb(124,91,192)":"rgb(140,138,152)"};background:${isc?"rgb(138,56,245)":answered?"rgba(124,91,192,0.14)":"#fff"};box-shadow:${isc||answered?"none":"inset 0 0 0 1px rgb(228,228,232)"};` };
+      });
+      const low = this.state.timeLeft<=30;
+      return { ...base, quizTitle:quiz.title,
+        timeLabel:this.mmss(this.state.timeLeft),
+        timerStyle:`display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;letter-spacing:-0.02em;padding:9px 16px;border-radius:11px;color:${low?"rgb(200,55,55)":"rgb(74,45,132)"};background:${low?"rgba(226,71,71,0.1)":"rgba(124,91,192,0.1)"};`,
+        progressPct: Math.round(((cur+1)/total)*100), qIndex:cur+1, qTotal:total,
+        questionText:qObj.q, options, navDots,
+        isLast:cur===total-1, notLast:cur!==total-1,
+        prevStyle:`display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:14px;font-weight:600;letter-spacing:-0.03em;color:rgb(90,88,105);background:#fff;box-shadow:inset 0 0 0 1px rgb(226,226,230);border:none;padding:11px 18px;border-radius:11px;cursor:pointer;transition:background .12s;visibility:${cur===0?"hidden":"visible"};`,
+        onPrev:()=>this.setState({ current:Math.max(0,cur-1) }),
+        onNext:()=>this.setState({ current:Math.min(total-1,cur+1) }),
+        onSubmit:()=>this.submit(), onExit:()=>this.exit() };
+    }
+
+    // result
+    const letters = ["A","B","C","D","E"];
+    const review = quiz.questions.map((qq,i)=>{
+      const ok = ans[i]===qq.answer;
+      const your = ans[i]!==undefined ? letters[ans[i]]+". "+qq.options[ans[i]] : "Not answered";
+      return { q:qq.q, your, correct:letters[qq.answer]+". "+qq.options[qq.answer],
+        showCorrect:!ok, yourColor: ok?"rgb(28,140,80)":"rgb(200,55,55)",
+        markEl:this.mark(ok),
+        markStyle:`width:24px;height:24px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${ok?"rgb(34,170,94)":"rgb(226,71,71)"};` };
+    });
+    const headline = pct>=80?"Excellent work.":pct>=50?"Good effort — keep going.":"Keep practising, you'll get there.";
+    return { ...base, quizTitle:quiz.title, scorePct:pct, resultHeadline:headline,
+      correctCount:correct, qTotal:total, earned, timeTaken:this.mmss(this.state.elapsed),
+      review, onRetake:()=>this.start(quiz.id), onExit:()=>this.exit() };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;color:rgb(24,22,40);background:#fff}
+  a{color:rgb(47,106,207);text-decoration:none}
+  input,select,textarea{font-family:inherit}
+  ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:rgb(223,223,223);border-radius:20px}
+  .primary:hover{filter:brightness(0.95)}
+  .ghost:hover{background:rgb(245,245,247)}
+  .fcard{transition:transform .15s,box-shadow .15s;}
+  .fcard:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgb(225,225,230),0 8px 20px rgba(11,9,32,0.06);}
+  .field{transition:box-shadow .15s}.field:focus-within{box-shadow:inset 0 0 0 1.5px rgb(47,106,207)}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</helmet>
+<div style="display:flex;min-height:100vh;width:100%;background:#fff;">
+  <dc-import name="Sidebar" active="Form" hint-size="320px,100vh" style="flex:none;"></dc-import>
+
+  <main style="flex:1;min-width:0;background:rgb(245,245,247);box-shadow:inset 1px 0 0 rgb(218,218,218);padding:44px clamp(26px,3.4vw,52px) 64px;">
+
+    <!-- LIST OF FORMS -->
+    <sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+      <div style="animation:fadeUp .3s ease both;">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px;">
+          <div style="width:44px;height:44px;flex:none;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px rgb(226,226,230);display:flex;align-items:center;justify-content:center;color:rgb(24,22,40);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><line x1="12" y1="11" x2="16" y2="11"/><line x1="12" y1="16" x2="16" y2="16"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="8" y1="16" x2="8.01" y2="16"/></svg>
+          </div>
+          <div>
+            <h1 style="font-size:30px;font-weight:700;letter-spacing:-0.05em;line-height:1;color:rgb(24,22,40);">Forms</h1>
+            <p style="font-size:13px;letter-spacing:-0.03em;color:rgb(120,118,132);margin-top:5px;">Registrations, course electives, lab access, and surveys — fill and submit online.</p>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;">
+          <sc-for list="{{ formCards }}" as="f" hint-placeholder-count="3">
+            <div class="fcard" style="border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px rgb(230,230,234);padding:24px;display:flex;flex-direction:column;">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+                <div style="{{ f.iconBg }}">
+                  <sc-if value="{{ f.isElective }}" hint-placeholder-val="{{ true }}">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  </sc-if>
+                  <sc-if value="{{ f.isLab }}" hint-placeholder-val="{{ false }}">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  </sc-if>
+                  <sc-if value="{{ f.isMentor }}" hint-placeholder-val="{{ false }}">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                  </sc-if>
+                </div>
+                <span style="font-size:11px;font-weight:600;letter-spacing:0.04em;color:rgb(47,106,207);background:rgba(47,106,207,0.08);padding:4px 10px;border-radius:999px;">{{ f.badge }}</span>
+              </div>
+              <div style="font-size:18px;font-weight:700;letter-spacing:-0.04em;line-height:1.25;color:rgb(24,22,40);margin-top:16px;">{{ f.title }}</div>
+              <div style="font-size:13px;letter-spacing:-0.02em;color:rgb(120,118,132);line-height:1.45;margin-top:6px;flex:1;">{{ f.desc }}</div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;">
+                <div style="display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:-0.02em;color:rgb(140,138,150);">
+                  <span>{{ f.count }} fields</span><span>·</span><span>{{ f.minutes }} min</span>
+                </div>
+                <button class="primary" onClick="{{ f.onOpen }}" style="display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:13px;font-weight:600;letter-spacing:-0.03em;color:#fff;background:rgb(47,106,207);border:none;padding:9px 18px;border-radius:10px;cursor:pointer;">Fill form<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- FORM FILL VIEW -->
+    <sc-if value="{{ isFill }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:700px;margin:0 auto;animation:fadeUp .25s ease both;">
+        <button class="ghost" onClick="{{ onExit }}" style="display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:13px;font-weight:600;letter-spacing:-0.03em;color:rgb(90,88,105);background:transparent;border:none;padding:6px 0;cursor:pointer;margin-bottom:12px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Back to forms</button>
+
+        <div style="border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1px rgb(230,230,234);padding:30px 32px;">
+          <div style="font-size:22px;font-weight:700;letter-spacing:-0.04em;color:rgb(24,22,40);">{{ activeForm.title }}</div>
+          <div style="font-size:13px;letter-spacing:-0.02em;color:rgb(120,118,132);margin-top:5px;">{{ activeForm.desc }}</div>
+          <div style="height:1px;background:rgb(238,238,242);margin:20px 0;"></div>
+
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <sc-for list="{{ activeForm.fields }}" as="f" hint-placeholder-count="3">
+              <div>
+                <label style="display:block;font-size:13px;font-weight:600;letter-spacing:-0.02em;color:rgb(40,38,55);margin-bottom:7px;">{{ f.label }}</label>
+                <div class="field" style="height:44px;border-radius:10px;box-shadow:inset 0 0 0 1px rgb(226,226,230);padding:0 12px;display:flex;align-items:center;background:#fff;">
+                  <input placeholder="{{ f.placeholder }}" style="flex:1;border:none;outline:none;background:transparent;font-size:13.5px;letter-spacing:-0.02em;color:rgb(24,22,40);" />
+                </div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:10px;margin-top:22px;">
+            <button class="primary" onClick="{{ onSubmitForm }}" style="font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:-0.03em;color:#fff;background:rgb(47,106,207);border:none;padding:11px 22px;border-radius:10px;cursor:pointer;">Submit Form</button>
+            <button class="ghost" onClick="{{ onExit }}" style="font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:-0.03em;color:rgb(90,88,105);background:transparent;border:none;padding:11px 16px;cursor:pointer;">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:944}}">
+class Component extends DCLogic {
+  state = { view: "list", activeId: null };
+  renderVals() {
+    const { view, activeId } = this.state;
+    const forms = [
+      { id:"f1", title:"Elective Course Registration", desc:"Select your preferred elective courses for Semester 5.", count:4, minutes:3, badge:"Registration", type:"elective", fields:[{label:"Student Roll No", placeholder:"e.g. 2024CS104"},{label:"Primary Elective Choice", placeholder:"e.g. Deep Learning Applications"},{label:"Secondary Elective Choice", placeholder:"e.g. Natural Language Processing"}] },
+      { id:"f2", title:"AI Lab Access Request", desc:"Request high-performance GPU compute quota & lab keycard access.", count:5, minutes:4, badge:"Access", type:"lab", fields:[{label:"Project Name", placeholder:"e.g. LLM Fine-tuning Benchmark"},{label:"Required VRAM (GB)", placeholder:"e.g. 24GB / 48GB"},{label:"Faculty Supervisor", placeholder:"e.g. Dr. Anoop Garg"}] },
+      { id:"f3", title:"Mentorship Program Form", desc:"Apply to be paired with an industry AI engineer or research mentor.", count:6, minutes:5, badge:"Mentorship", type:"mentorship", fields:[{label:"Area of Interest", placeholder:"e.g. Computer Vision / RL / Systems"},{label:"Target Career Goal", placeholder:"e.g. AI Research Engineer / ML Ops"}] },
+    ];
+
+    const formCards = forms.map(f => {
+      const isE = f.type === "elective", isL = f.type === "lab", isM = f.type === "mentorship";
+      return {
+        ...f,
+        isElective: isE, isLab: isL, isMentor: isM,
+        iconBg: `width:40px;height:40px;border-radius:10px;background:rgb(245,245,247);display:flex;align-items:center;justify-content:center;color:rgb(24,22,40);flex:none;`,
+        onOpen: () => this.setState({ view: "fill", activeId: f.id }),
+      };
+    });
+
+    const activeForm = forms.find(f => f.id === activeId) || forms[0];
+
+    return {
+      isList: view === "list", isFill: view === "fill",
+      formCards, activeForm,
+      onExit: () => this.setState({ view: "list" }),
+      onSubmitForm: () => {
+        alert("Form submitted successfully!");
+        this.setState({ view: "list" });
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

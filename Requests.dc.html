@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;color:rgb(24,22,40);background:#fff}
+  a{color:rgb(47,106,207);text-decoration:none}
+  input,select,textarea{font-family:inherit}
+  ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:rgb(223,223,223);border-radius:20px}
+  .primary:hover{filter:brightness(0.95)}
+  .ghost:hover{background:rgb(245,245,247)}
+  .rcard{transition:transform .15s,box-shadow .15s;}
+  .rcard:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgb(225,225,230),0 8px 20px rgba(11,9,32,0.05);}
+  .statcard{transition:transform .12s,background .12s;}
+  .statcard:hover{background:rgb(250,250,252);}
+  .field{transition:box-shadow .15s}.field:focus-within{box-shadow:inset 0 0 0 1.5px rgb(47,106,207)}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes slideDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</helmet>
+<div style="display:flex;min-height:100vh;width:100%;background:#fff;">
+  <dc-import name="Sidebar" active="Requests" hint-size="320px,100vh" style="flex:none;"></dc-import>
+
+  <main style="flex:1;min-width:0;background:rgb(245,245,247);box-shadow:inset 1px 0 0 rgb(218,218,218);padding:44px clamp(26px,3.4vw,52px) 64px;">
+
+    <!-- MINIMAL HEADER -->
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div style="width:44px;height:44px;flex:none;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px rgb(226,226,230);display:flex;align-items:center;justify-content:center;color:rgb(24,22,40);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div>
+          <h1 style="font-size:30px;font-weight:700;letter-spacing:-0.05em;line-height:1;color:rgb(24,22,40);">Requests</h1>
+          <p style="font-size:13px;letter-spacing:-0.03em;color:rgb(120,118,132);margin-top:5px;">Manage your leave applications, grievances, and academic feedback.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button class="ghost" onClick="{{ onExport }}" style="display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:-0.03em;color:rgb(40,38,55);background:#fff;box-shadow:inset 0 0 0 1px rgb(226,226,230);border:none;padding:10px 16px;border-radius:10px;cursor:pointer;transition:background .12s;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export CSV</button>
+        <button class="primary" onClick="{{ onNew }}" style="display:inline-flex;align-items:center;gap:7px;font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:-0.03em;color:#fff;background:rgb(47,106,207);border:none;padding:10px 18px;border-radius:10px;cursor:pointer;transition:background .12s;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Create request</button>
+      </div>
+    </div>
+
+    <!-- MINIMAL STAT CARDS -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px;">
+      <div class="statcard" style="display:flex;align-items:center;gap:14px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px rgb(230,230,234);padding:18px 20px;">
+        <div style="width:40px;height:40px;border-radius:10px;background:rgb(245,245,247);display:flex;align-items:center;justify-content:center;color:rgb(24,22,40);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;color:rgb(140,138,150);text-transform:uppercase;">Total Requests</div>
+          <div style="font-size:24px;font-weight:700;letter-spacing:-0.05em;color:rgb(24,22,40);margin-top:1px;">04</div>
+        </div>
+      </div>
+
+      <div class="statcard" style="display:flex;align-items:center;gap:14px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px rgb(230,230,234);padding:18px 20px;">
+        <div style="width:40px;height:40px;border-radius:10px;background:rgba(245,170,50,0.12);display:flex;align-items:center;justify-content:center;color:rgb(210,120,20);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;color:rgb(140,138,150);text-transform:uppercase;">Pending</div>
+          <div style="font-size:24px;font-weight:700;letter-spacing:-0.05em;color:rgb(24,22,40);margin-top:1px;">01</div>
+        </div>
+      </div>
+
+      <div class="statcard" style="display:flex;align-items:center;gap:14px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px rgb(230,230,234);padding:18px 20px;">
+        <div style="width:40px;height:40px;border-radius:10px;background:rgba(34,170,94,0.12);display:flex;align-items:center;justify-content:center;color:rgb(20,140,80);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;color:rgb(140,138,150);text-transform:uppercase;">Approved</div>
+          <div style="font-size:24px;font-weight:700;letter-spacing:-0.05em;color:rgb(24,22,40);margin-top:1px;">02</div>
+        </div>
+      </div>
+
+      <div class="statcard" style="display:flex;align-items:center;gap:14px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px rgb(230,230,234);padding:18px 20px;">
+        <div style="width:40px;height:40px;border-radius:10px;background:rgba(235,80,80,0.12);display:flex;align-items:center;justify-content:center;color:rgb(210,50,50);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;color:rgb(140,138,150);text-transform:uppercase;">Rejected</div>
+          <div style="font-size:24px;font-weight:700;letter-spacing:-0.05em;color:rgb(24,22,40);margin-top:1px;">01</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CREATE FORM PANEL -->
+    <sc-if value="{{ formOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px rgb(230,230,234),0 8px 24px rgba(11,9,32,0.06);padding:24px 28px;margin-bottom:24px;animation:slideDown .2s ease both;">
+        <div style="font-size:18px;font-weight:700;letter-spacing:-0.04em;margin-bottom:18px;color:rgb(24,22,40);">Submit New Request</div>
+        <div style="display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;">
+          <div>
+            <label style="display:block;font-size:12px;font-weight:600;letter-spacing:-0.02em;color:rgb(90,88,105);margin-bottom:6px;">Type</label>
+            <select value="{{ fType }}" onChange="{{ onType }}" style="width:100%;height:44px;border:none;outline:none;border-radius:10px;box-shadow:inset 0 0 0 1px rgb(226,226,230);padding:0 12px;font-size:13.5px;letter-spacing:-0.02em;color:rgb(24,22,40);background:#fff;cursor:pointer;">
+              <option>Leave Request</option><option>Grievance</option><option>Course Feedback</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;font-weight:600;letter-spacing:-0.02em;color:rgb(90,88,105);margin-bottom:6px;">Subject</label>
+            <div class="field" style="height:44px;border-radius:10px;box-shadow:inset 0 0 0 1px rgb(226,226,230);padding:0 12px;display:flex;align-items:center;">
+              <input value="{{ fSubject }}" onInput="{{ onSubject }}" placeholder="Brief summary of your request" style="flex:1;border:none;outline:none;background:transparent;font-size:13.5px;letter-spacing:-0.02em;color:rgb(24,22,40);" />
+            </div>
+          </div>
+        </div>
+        <sc-if value="{{ isLeave }}" hint-placeholder-val="{{ false }}">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;">
+            <div><label style="display:block;font-size:12px;font-weight:600;letter-spacing:-0.02em;color:rgb(90,88,105);margin-bottom:6px;">From</label>
+              <input value="{{ fFrom }}" onInput="{{ onFrom }}" type="date" style="width:100%;height:44px;border:none;outline:none;border-radius:10px;box-shadow:inset 0 0 0 1px rgb(226,226,230);padding:0 12px;font-size:13.5px;color:rgb(24,22,40);" /></div>
+            <div><label style="display:block;font-size:12px;font-weight:600;letter-spacing:-0.02em;color:rgb(90,88,105);margin-bottom:6px;">To</label>
+              <input value="{{ fTo }}" onInput="{{ onTo }}" type="date" style="width:100%;height:44px;border:none;outline:none;border-radius:10px;box-shadow:inset 0 0 0 1px rgb(226,226,230);padding:0 12px;font-size:13.5px;color:rgb(24,22,40);" /></div>
+          </div>
+        </sc-if>
+        <div style="margin-top:16px;"><label style="display:block;font-size:12px;font-weight:600;letter-spacing:-0.02em;color:rgb(90,88,105);margin-bottom:6px;">Details</label>
+          <textarea value="{{ fDetails }}" onInput="{{ onDetails }}" placeholder="Provide additional details or context for the department" class="field" style="width:100%;height:88px;resize:vertical;border:none;outline:none;border-radius:10px;box-shadow:inset 0 0 0 1px rgb(226,226,230);padding:10px 12px;font-size:13.5px;letter-spacing:-0.02em;color:rgb(24,22,40);line-height:1.45;"></textarea>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:18px;">
+          <button class="primary" onClick="{{ onSubmit }}" style="font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:-0.03em;color:#fff;background:rgb(47,106,207);border:none;padding:10px 20px;border-radius:10px;cursor:pointer;">Submit request</button>
+          <button class="ghost" onClick="{{ onCancel }}" style="font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:-0.03em;color:rgb(90,88,105);background:transparent;border:none;padding:10px 16px;border-radius:10px;cursor:pointer;">Cancel</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- REQUEST LIST CARDS WITH MINIMAL SVG ICONS -->
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <sc-for list="{{ items }}" as="it" hint-placeholder-count="3">
+        <div class="rcard" style="border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px rgb(230,230,234);padding:20px 24px;">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div style="{{ it.iconBg }}">
+                <sc-if value="{{ it.isLeave }}" hint-placeholder-val="{{ true }}">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </sc-if>
+                <sc-if value="{{ it.isGrievance }}" hint-placeholder-val="{{ false }}">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                </sc-if>
+                <sc-if value="{{ it.isFeedback }}" hint-placeholder-val="{{ false }}">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </sc-if>
+              </div>
+              <div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span style="font-size:16.5px;font-weight:600;letter-spacing:-0.03em;color:rgb(24,22,40);">{{ it.subject }}</span>
+                  <span style="{{ it.statusBadge }}">{{ it.status }}</span>
+                </div>
+                <div style="font-size:12px;letter-spacing:-0.02em;color:rgb(140,138,150);margin-top:3px;">Requested on {{ it.date }} · ID: #{{ it.id }}</div>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:13.5px;letter-spacing:-0.02em;color:rgb(90,88,102);margin-top:12px;line-height:1.45;">{{ it.details }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:944}}">
+class Component extends DCLogic {
+  state = {
+    formOpen: false, fType: "Leave Request", fSubject: "", fFrom: "", fTo: "", fCourse: "", fDetails: "",
+    items: [
+      { id:"REQ-9041", type:"Leave Request", subject:"Medical Leave Application", date:"18 Jul 2026", status:"Approved", details:"Requested 2 days leave for medical consultation. Doctor's prescription attached." },
+      { id:"REQ-8892", type:"Grievance", subject:"Lab System Access & GPU Quota", date:"14 Jul 2026", status:"Pending", details:"Requesting GPU quota extension for Deep Learning Assignment 3 training run." },
+      { id:"REQ-8720", type:"Course Feedback", subject:"Feedback for ZAICS02 Course Module", date:"02 Jul 2026", status:"Approved", details:"Provided feedback on code evaluation speed in Module 4 exercises." },
+    ],
+  };
+
+  renderVals() {
+    const { formOpen, fType, fSubject, fFrom, fTo, fCourse, fDetails, items } = this.state;
+    const isLeave = fType === "Leave Request";
+    const isFeedback = fType === "Course Feedback";
+
+    const itemVals = items.map(it => {
+      const isApp = it.status === "Approved", isPen = it.status === "Pending";
+      const isL = it.type === "Leave Request", isG = it.type === "Grievance", isF = it.type === "Course Feedback";
+
+      const badgeStyle = isApp
+        ? "font-size:11px;font-weight:600;letter-spacing:0.02em;color:rgb(20,140,80);background:rgba(34,170,94,0.1);padding:3px 10px;border-radius:999px;"
+        : (isPen
+            ? "font-size:11px;font-weight:600;letter-spacing:0.02em;color:rgb(210,120,20);background:rgba(245,170,50,0.12);padding:3px 10px;border-radius:999px;"
+            : "font-size:11px;font-weight:600;letter-spacing:0.02em;color:rgb(210,50,50);background:rgba(235,80,80,0.12);padding:3px 10px;border-radius:999px;");
+
+      const iconColor = isL ? "rgb(47,106,207)" : (isG ? "rgb(210,120,20)" : "rgb(138,56,245)");
+      const iconBgColor = isL ? "rgba(47,106,207,0.08)" : (isG ? "rgba(245,170,50,0.12)" : "rgba(138,56,245,0.08)");
+
+      return {
+        ...it,
+        isLeave: isL, isGrievance: isG, isFeedback: isF,
+        statusBadge: badgeStyle,
+        iconBg: `width:40px;height:40px;border-radius:10px;background:${iconBgColor};display:flex;align-items:center;justify-content:center;color:${iconColor};flex:none;`,
+      };
+    });
+
+    return {
+      formOpen, fType, fSubject, fFrom, fTo, fCourse, fDetails, isLeave, isFeedback,
+      items: itemVals,
+      onNew: () => this.setState({ formOpen: true }),
+      onCancel: () => this.setState({ formOpen: false }),
+      onType: (e) => this.setState({ fType: e.target.value }),
+      onSubject: (e) => this.setState({ fSubject: e.target.value }),
+      onFrom: (e) => this.setState({ fFrom: e.target.value }),
+      onTo: (e) => this.setState({ fTo: e.target.value }),
+      onDetails: (e) => this.setState({ fDetails: e.target.value }),
+      onSubmit: () => {
+        if (!fSubject) return;
+        const newItem = { id: "REQ-" + Math.floor(1000 + Math.random()*9000), type: fType, subject: fSubject, date: "Today", status: "Pending", details: fDetails || "Submitted via student portal." };
+        this.setState({ items: [newItem, ...items], formOpen: false, fSubject: "", fDetails: "" });
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

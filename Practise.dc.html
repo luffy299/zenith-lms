@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;color:#000;background:#fff}
+  a{text-decoration:none}
+  .ptile:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgb(223,223,223),0 8px 20px rgba(11,9,32,0.07)}
+  .prow:hover{background:rgb(249,249,250)}
+  .startbtn:hover{filter:brightness(0.96)}
+  ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:rgb(223,223,223);border-radius:20px}
+</style>
+</helmet>
+<div style="display:flex;min-height:100vh;width:100%;background:#fff;">
+  <dc-import name="Sidebar" active="Practise" hint-size="320px,100vh" style="flex:none;"></dc-import>
+
+  <main style="flex:1;min-width:0;background:rgb(245,245,245);box-shadow:inset 1px 0 0 rgb(218,218,218);padding:52px clamp(28px,4vw,54px) 60px;">
+    <h1 style="font-size:40px;font-weight:400;letter-spacing:-0.07em;line-height:1;color:#000;">Practise</h1>
+    <p style="font-size:13px;letter-spacing:-0.04em;color:rgb(109,108,119);margin-top:12px;margin-bottom:30px;">Sharpen your skills with daily challenges and course-based problem sets.</p>
+
+    <!-- SOLVED STATS -->
+    <div style="border-radius:31px;background:#fff;box-shadow:inset 0 0 0 1px rgb(223,223,223);padding:30px 34px;margin-bottom:26px;">
+      <div style="display:flex;gap:36px;flex-wrap:wrap;align-items:center;">
+        <div style="position:relative;width:180px;height:180px;flex:none;border-radius:50%;background:conic-gradient(rgb(28,140,80) 0deg 130.2deg,rgb(230,160,30) 130.2deg 265.4deg,rgb(226,71,71) 265.4deg 287.9deg,rgb(236,236,239) 287.9deg 360deg);">
+          <div style="position:absolute;inset:13px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+            <div style="font-size:36px;font-weight:700;letter-spacing:-0.06em;color:#111;line-height:1;">115<span style="font-size:16px;font-weight:500;color:rgb(150,150,158);">/3999</span></div>
+            <div style="display:flex;align-items:center;gap:5px;font-size:14px;font-weight:600;letter-spacing:-0.03em;color:rgb(28,140,80);margin-top:6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Solved</div>
+            <div style="font-size:12px;letter-spacing:-0.03em;color:rgb(150,150,158);margin-top:10px;">0 Attempting</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;flex:none;">
+          <div style="width:130px;border-radius:14px;box-shadow:inset 0 0 0 1px rgb(232,232,236);padding:12px 16px;">
+            <div style="font-size:13px;font-weight:600;letter-spacing:-0.03em;color:rgb(28,140,80);">Easy</div>
+            <div style="font-size:15px;font-weight:600;letter-spacing:-0.04em;color:#111;margin-top:3px;">52<span style="color:rgb(150,150,158);font-weight:500;">/956</span></div>
+          </div>
+          <div style="width:130px;border-radius:14px;box-shadow:inset 0 0 0 1px rgb(232,232,236);padding:12px 16px;">
+            <div style="font-size:13px;font-weight:600;letter-spacing:-0.03em;color:rgb(176,120,20);">Med.</div>
+            <div style="font-size:15px;font-weight:600;letter-spacing:-0.04em;color:#111;margin-top:3px;">54<span style="color:rgb(150,150,158);font-weight:500;">/2088</span></div>
+          </div>
+          <div style="width:130px;border-radius:14px;box-shadow:inset 0 0 0 1px rgb(232,232,236);padding:12px 16px;">
+            <div style="font-size:13px;font-weight:600;letter-spacing:-0.03em;color:rgb(200,55,55);">Hard</div>
+            <div style="font-size:15px;font-weight:600;letter-spacing:-0.04em;color:#111;margin-top:3px;">9<span style="color:rgb(150,150,158);font-weight:500;">/955</span></div>
+          </div>
+        </div>
+        <div style="flex:1;min-width:220px;position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding-left:28px;box-shadow:inset 1px 0 0 rgb(238,238,240);">
+          <div style="font-size:13px;letter-spacing:-0.03em;color:rgb(109,108,119);">Badges</div>
+          <div style="font-size:34px;font-weight:700;letter-spacing:-0.06em;color:#111;margin-top:2px;">0</div>
+          <div style="font-size:13px;letter-spacing:-0.03em;color:rgb(109,108,119);margin-top:30px;">Locked Badge</div>
+          <div style="font-size:18px;font-weight:600;letter-spacing:-0.05em;color:#111;margin-top:4px;">Jul LeetCoding Challenge</div>
+          <div style="position:absolute;right:8px;top:50%;transform:translateY(-50%);opacity:0.18;">
+            <svg width="96" height="106" viewBox="0 0 96 106" fill="none" stroke="rgb(101,70,162)" stroke-width="3"><path d="M48 3 L90 27 L90 79 L48 103 L6 79 L6 27 Z"/></svg>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:rgb(101,70,162);">7</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HEATMAP -->
+    <div style="border-radius:31px;background:#fff;box-shadow:inset 0 0 0 1px rgb(223,223,223);padding:26px 30px;margin-bottom:26px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px;">
+        <div style="font-size:18px;letter-spacing:-0.04em;color:#111;"><span style="font-weight:700;">162</span> submissions in the past one year</div>
+        <div style="display:flex;align-items:center;gap:22px;font-size:13px;letter-spacing:-0.03em;color:rgb(109,108,119);flex-wrap:wrap;">
+          <span>Total active days: <span style="color:#111;font-weight:600;">25</span></span>
+          <span>Max streak: <span style="color:#111;font-weight:600;">4</span></span>
+          <span style="display:inline-flex;align-items:center;gap:8px;color:#111;font-weight:600;box-shadow:inset 0 0 0 1px rgb(223,223,223);padding:7px 14px;border-radius:999px;">Current <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgb(120,120,128)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </div>
+      </div>
+      <div style="overflow-x:auto;padding-bottom:4px;">
+        <div style="display:flex;gap:14px;width:max-content;">
+          <sc-for list="{{ heatMonths }}" as="m" hint-placeholder-count="12">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+              <div style="display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);gap:3px;">
+                <sc-for list="{{ m.cells }}" as="c" hint-placeholder-count="28">
+                  <div style="{{ c.style }}"></div>
+                </sc-for>
+              </div>
+              <span style="font-size:12px;letter-spacing:-0.03em;color:rgb(150,150,158);">{{ m.name }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 1: daily challenge + stats -->
+    <div style="display:flex;flex-wrap:wrap;gap:26px;margin-bottom:26px;">
+      <div style="flex:2 1 420px;min-width:0;position:relative;border-radius:31px;overflow:hidden;padding:34px 38px;background:linear-gradient(120deg,rgb(74,45,132),rgb(101,70,162) 42%,rgb(107,131,206) 78%,rgb(95,183,234));color:#fff;box-shadow:0 18px 40px rgba(101,70,162,0.28);">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.16em;opacity:0.85;">TODAY'S CHALLENGE</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;background:rgba(255,255,255,0.16);padding:6px 13px;border-radius:999px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3 4 4.5 4 8a4 4 0 0 1-8 0c0-1 .3-1.7.6-2.3C7 8 6 9.5 6 12a6 6 0 0 0 12 0c0-4.5-4-7-6-10Z"/></svg>
+            12-day streak
+          </div>
+        </div>
+        <div style="font-size:30px;font-weight:600;letter-spacing:-0.05em;margin-top:22px;line-height:1.1;">Convergence of a Power Series</div>
+        <div style="display:flex;gap:10px;margin-top:16px;">
+          <span style="font-size:12.5px;font-weight:500;background:rgba(255,255,255,0.18);padding:5px 13px;border-radius:999px;">Medium</span>
+          <span style="font-size:12.5px;font-weight:500;background:rgba(255,255,255,0.18);padding:5px 13px;border-radius:999px;">Calculus</span>
+          <span style="font-size:12.5px;font-weight:500;background:rgba(255,255,255,0.18);padding:5px 13px;border-radius:999px;">+50 XP</span>
+        </div>
+        <div style="font-size:14px;letter-spacing:-0.03em;opacity:0.9;margin-top:20px;">Solve before midnight to keep your streak alive.</div>
+        <button class="startbtn" style="display:inline-flex;align-items:center;gap:9px;margin-top:22px;font-family:inherit;font-size:16px;font-weight:600;letter-spacing:-0.04em;color:rgb(74,45,132);background:#fff;border:none;padding:13px 26px;border-radius:999px;cursor:pointer;transition:filter .12s;">
+          Start today's challenge
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </button>
+      </div>
+
+      <div style="flex:1 1 300px;min-width:0;border-radius:31px;background:#fff;box-shadow:inset 0 0 0 1px rgb(223,223,223);padding:28px 30px;">
+        <div style="font-size:18px;font-weight:500;letter-spacing:-0.05em;margin-bottom:20px;">Your practise stats</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div style="border-radius:18px;box-shadow:inset 0 0 0 1px rgb(232,232,236);padding:18px 20px;">
+            <div style="font-size:28px;font-weight:700;letter-spacing:-0.06em;color:#111;">142</div>
+            <div style="font-size:12.5px;letter-spacing:-0.03em;color:rgb(109,108,119);margin-top:4px;">problems solved</div>
+          </div>
+          <div style="border-radius:18px;box-shadow:inset 0 0 0 1px rgb(232,232,236);padding:18px 20px;">
+            <div style="font-size:28px;font-weight:700;letter-spacing:-0.06em;color:#111;">87%</div>
+            <div style="font-size:12.5px;letter-spacing:-0.03em;color:rgb(109,108,119);margin-top:4px;">accuracy</div>
+          </div>
+          <div style="border-radius:18px;box-shadow:inset 0 0 0 1px rgb(232,232,236);padding:18px 20px;">
+            <div style="display:flex;align-items:center;gap:5px;font-size:28px;font-weight:700;letter-spacing:-0.06em;color:rgb(244,120,71);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3 4 4.5 4 8a4 4 0 0 1-8 0c0-1 .3-1.7.6-2.3C7 8 6 9.5 6 12a6 6 0 0 0 12 0c0-4.5-4-7-6-10Z"/></svg>12
+            </div>
+            <div style="font-size:12.5px;letter-spacing:-0.03em;color:rgb(109,108,119);margin-top:4px;">day streak</div>
+          </div>
+          <a href="Leaderboard.dc.html" style="border-radius:18px;box-shadow:inset 0 0 0 1px rgb(232,232,236);padding:18px 20px;display:block;">
+            <div style="font-size:28px;font-weight:700;letter-spacing:-0.06em;color:rgb(47,106,207);">#7</div>
+            <div style="font-size:12.5px;letter-spacing:-0.03em;color:rgb(109,108,119);margin-top:4px;">global rank &rarr;</div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- COURSE BASED -->
+    <div style="font-size:18px;font-weight:500;letter-spacing:-0.05em;margin-bottom:16px;">Practise by course</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;">
+      <sc-for list="{{ courses }}" as="c" hint-placeholder-count="4">
+        <a class="ptile" href="{{ c.href }}" style="{{ c.style }}">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,rgb(107,131,206),rgb(74,45,132));display:flex;align-items:center;justify-content:center;color:#fff;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5V20.5"/></svg>
+            </div>
+            <span style="font-size:12px;letter-spacing:-0.03em;color:rgb(109,108,119);">{{ c.count }} problems</span>
+          </div>
+          <div style="font-size:16px;font-weight:500;letter-spacing:-0.05em;color:#111;margin-top:16px;line-height:1.2;">{{ c.name }}</div>
+          <div style="height:6px;border-radius:23px;background:rgb(240,240,242);overflow:hidden;margin-top:14px;">
+            <div style="height:100%;width:{{ c.progress }}%;border-radius:23px;background:linear-gradient(90deg,rgb(95,183,234),rgb(107,131,206),rgb(101,70,162),rgb(74,45,132));"></div>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1020}}">
+class Component extends DCLogic {
+  state = {};
+  renderVals() {
+    const courseData = [
+      { name:"Introduction to Programming", count:48, progress:80 },
+      { name:"FullStack Development", count:32, progress:50 },
+      { name:"Mathematic II", count:40, progress:25 },
+      { name:"Differential Equations", count:24, progress:65 },
+    ];
+    const courses = courseData.map(c => ({
+      name: c.name, count: c.count, progress: c.progress,
+      href: "CoursePractice.dc.html",
+      style: "border-radius:22px;background:#fff;padding:22px 24px;box-shadow:inset 0 0 0 1px rgb(223,223,223);transition:transform .15s,box-shadow .15s;text-decoration:none;color:inherit;display:block;",
+    }));
+
+    const lv = ["rgb(237,237,240)","rgba(34,170,94,0.32)","rgba(34,170,94,0.55)","rgba(34,170,94,0.8)","rgb(28,140,80)"];
+    const names = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const blank = "width:12px;height:12px;";
+    // real calendar: Aug 2026 → Jul 2027, columns = weeks (Sun–Sat rows)
+    const heatMonths = [];
+    for (let k = 0; k < 12; k++) {
+      const dt = new Date(2026, 7 + k, 1);
+      const y = dt.getFullYear(), mi = dt.getMonth();
+      const firstDow = new Date(y, mi, 1).getDay();
+      const days = new Date(y, mi + 1, 0).getDate();
+      const cells = [];
+      for (let b = 0; b < firstDow; b++) cells.push({ style: blank });
+      for (let d = 1; d <= days; d++) {
+        const s = Math.abs(Math.sin((mi * 31 + d) * 12.9898 + y * 0.017) * 43758.5453);
+        const f = s - Math.floor(s);
+        let level = 0;
+        if (f > 0.9) level = Math.min(4, 1 + Math.floor((f - 0.9) * 30));
+        if ((mi === 9 || mi === 10) && y === 2026 && f > 0.5) level = Math.min(4, 1 + Math.floor((f - 0.5) * 9));
+        cells.push({ style: `width:12px;height:12px;border-radius:3px;background:${lv[level]};` });
+      }
+      heatMonths.push({ name: names[mi], cells });
+    }
+
+    return { heatMonths, courses };
+  }
+}
+</script>
+</body>
+</html>

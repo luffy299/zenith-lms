@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;color:#000;background:#fff}
+  a{text-decoration:none}
+  .ccard:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 0.5px rgb(218,218,218),0 10px 24px rgba(11,9,32,0.08)}
+  .backpill:hover{background:rgb(248,248,249)}
+  ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:rgb(223,223,223);border-radius:20px}
+</style>
+</helmet>
+<div style="display:flex;min-height:100vh;width:100%;background:#fff;">
+  <dc-import name="Sidebar" active="Courses" hint-size="320px,100vh" style="flex:none;"></dc-import>
+
+  <main style="flex:1;min-width:0;background:rgb(245,245,245);box-shadow:inset 1px 0 0 rgb(218,218,218);padding:52px clamp(28px,4vw,54px) 60px;">
+    <div style="font-size:28px;font-weight:400;letter-spacing:-0.06em;color:rgb(109,108,119);margin-bottom:24px;">
+      <a href="Courses.dc.html" style="color:rgb(109,108,119);">Courses</a> &gt; Modules
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;height:52px;border-radius:30px;background:#fff;box-shadow:inset 0 0 0 0.5px rgb(218,218,218);padding:0 22px;max-width:1080px;margin-bottom:20px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgb(109,108,119)" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+      <input placeholder="Search Courses" style="flex:1;border:none;outline:none;background:transparent;font-family:inherit;font-size:16px;letter-spacing:-0.07em;color:rgb(60,58,70);" />
+    </div>
+
+    <a href="Courses.dc.html" class="backpill" style="display:inline-flex;align-items:center;justify-content:center;width:96px;height:48px;border-radius:26px;background:#fff;box-shadow:inset 0 0 0 0.5px rgb(218,218,218);color:#000;margin-bottom:30px;transition:background .12s;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    </a>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;max-width:1080px;">
+      <dc-import name="CourseCard" code="Module 1" title="Differential Equation" credits="4 credits" sem="Sem 1" topics="5 topics" progress="80" instructor="Mannat Krishan" uni="IIT BHU" href="CourseDetail.dc.html" hint-size="100%,210px" style="width:100%;"></dc-import>
+      <dc-import name="CourseCard" code="Module 2" title="Laplace Transforms" credits="4 credits" sem="Sem 1" topics="2 topics" progress="80" instructor="Mannat Krishan" uni="IIT BHU" href="CourseDetail.dc.html" hint-size="100%,210px" style="width:100%;"></dc-import>
+      <dc-import name="CourseCard" code="Module 3" title="Vector Calculas" credits="4 credits" sem="Sem 1" topics="4 topics" progress="80" instructor="Mannat Krishan" uni="IIT BHU" href="CourseDetail.dc.html" hint-size="100%,210px" style="width:100%;"></dc-import>
+      <dc-import name="CourseCard" code="Module 4" title="Complex Analysis" credits="4 credits" sem="Sem 1" topics="5 topics" progress="80" instructor="Mannat Krishan" uni="IIT BHU" href="CourseDetail.dc.html" hint-size="100%,210px" style="width:100%;"></dc-import>
+      <dc-import name="CourseCard" code="Module 5" title="Fourier Series &amp; PDEs" credits="4 credits" sem="Sem 1" topics="2 topics" progress="80" instructor="Mannat Krishan" uni="IIT BHU" href="CourseDetail.dc.html" hint-size="100%,210px" style="width:100%;"></dc-import>
+      <dc-import name="CourseCard" code="Module 6" title="Numerical Methods" credits="4 credits" sem="Sem 1" topics="4 topics" progress="80" instructor="Mannat Krishan" uni="IIT BHU" href="CourseDetail.dc.html" hint-size="100%,210px" style="width:100%;"></dc-import>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:944}}"></script>
+</body>
+</html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#000;background:#fff}
+  a{color:rgb(47,106,207);text-decoration:none}
+  a:hover{color:rgb(35,84,170)}
+  ::-webkit-scrollbar{width:9px;height:9px}
+  ::-webkit-scrollbar-thumb{background:rgb(223,223,223);border-radius:20px}
+  .pill:hover{background:rgb(250,250,251)}
+  .opt:hover{background:rgb(245,245,247)}
+  .lbrow:hover{background:rgb(249,249,250)}
+  .view:hover{background:rgb(240,240,242)}
+  .arrowbtn:hover{filter:brightness(0.95)}
+  .toggle-btn:hover{background:rgba(255,255,255,0.25) !important;}
+  input{font-family:inherit}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</helmet>
+<div style="display:flex;min-height:100vh;width:100%;background:#fff;">
+
+  <dc-import name="Sidebar" active="Leaderboard" hint-size="320px,100vh" style="flex:none;"></dc-import>
+
+  <main style="flex:1;min-width:0;background:rgb(243,243,245);box-shadow:inset 1px 0 0 rgb(218,218,218);padding:44px clamp(26px,3.4vw,50px) 60px;">
+
+    <!-- FILTER PILLS -->
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px;position:relative;z-index:40;">
+      <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+        <div style="position:relative;">
+          <button class="pill" onClick="{{ f.onToggle }}" style="display:flex;align-items:center;gap:14px;background:#fff;border:none;box-shadow:inset 0 0 0 1px rgb(226,226,229),0 1px 2px rgba(11,9,32,0.04);border-radius:999px;padding:11px 18px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:500;letter-spacing:-0.03em;color:rgb(40,38,55);transition:background .12s;">
+            {{ f.label }}
+            <span style="{{ f.caretStyle }}"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          </button>
+          <div style="{{ f.menuStyle }}">
+            <sc-for list="{{ f.options }}" as="o" hint-placeholder-count="4">
+              <button class="opt" onClick="{{ o.onClick }}" style="{{ o.style }}">
+                {{ o.label }}
+                <sc-if value="{{ o.selected }}" hint-placeholder-val="{{ false }}">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgb(47,106,207)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </sc-if>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="{{ overlayStyle }}" onClick="{{ onCloseMenus }}"></div>
+
+    <!-- PROGRESS + TOP 3 -->
+    <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:stretch;margin-bottom:24px;">
+
+      <!-- INTERACTIVE YOUR PROGRESS CARD (FIGMA COMPONENT 1:6082 VARIANTS) -->
+      <div style="flex:1 1 360px;min-width:300px;position:relative;border-radius:26px;padding:28px 30px 30px;overflow:hidden;background:linear-gradient(150deg,rgb(171,142,220) 0%,rgb(138,101,197) 46%,rgb(108,74,170) 100%);box-shadow:0 18px 40px rgba(101,70,162,0.28);animation:fadeUp .4s ease both;">
+        <div style="position:absolute;right:-40px;top:-50px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,0.22),transparent 70%);pointer-events:none;"></div>
+        
+        <!-- CARD HEADER WITH VARIANT TOGGLE BUTTON -->
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div style="font-size:33px;font-weight:800;letter-spacing:-0.05em;line-height:1;color:#fff;">Your Progress</div>
+          <button class="toggle-btn" onClick="{{ onToggleCardVariant }}" style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.25);border:none;border-radius:999px;padding:6px 14px;color:#fff;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:background .15s;" title="Toggle Card View (Figma Variant)">
+            {{ cardVariantLabel }}
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          </button>
+        </div>
+
+        <!-- VARIANT 1: OVERVIEW (DEFAULT) -->
+        <sc-if value="{{ isDefaultVariant }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <div style="font-size:12.5px;letter-spacing:-0.02em;line-height:1.5;color:rgba(255,255,255,0.86);margin-top:12px;max-width:280px;">Just a small dip — you're still dangerously close to the Top 5. Keep going.</div>
+
+            <div style="display:flex;gap:12px;margin-top:22px;">
+              <div style="flex:1;border-radius:16px;background:rgba(255,255,255,0.15);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.22);padding:15px 16px;">
+                <div style="font-size:19px;font-weight:700;letter-spacing:-0.04em;color:#fff;">{{ myRankStr }}</div>
+                <div style="font-size:11px;letter-spacing:-0.01em;color:rgba(255,255,255,0.78);margin-top:2px;">since last week</div>
+                <div style="height:1px;background:rgba(255,255,255,0.18);margin:12px 0;"></div>
+                <div style="font-size:19px;font-weight:700;letter-spacing:-0.04em;color:#fff;">+500 pts</div>
+                <div style="font-size:11px;letter-spacing:-0.01em;color:rgba(255,255,255,0.78);margin-top:2px;">from quiz</div>
+              </div>
+              <div style="flex:1;border-radius:16px;background:rgba(255,255,255,0.15);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.22);padding:15px 16px;">
+                <div style="display:flex;align-items:center;gap:5px;font-size:19px;font-weight:700;letter-spacing:-0.04em;color:#fff;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 12 5 19 12"/></svg>-1 rank
+                </div>
+                <div style="font-size:11px;letter-spacing:-0.01em;color:rgba(255,255,255,0.78);margin-top:2px;">since last week</div>
+                <div style="height:1px;background:rgba(255,255,255,0.18);margin:12px 0;"></div>
+                <div style="font-size:19px;font-weight:700;letter-spacing:-0.04em;color:#fff;">1 contest</div>
+                <div style="font-size:11px;letter-spacing:-0.01em;color:rgba(255,255,255,0.78);margin-top:2px;">this week</div>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:14px;margin-top:14px;border-radius:16px;background:rgba(255,255,255,0.92);padding:15px 18px;box-shadow:0 6px 16px rgba(74,45,132,0.18);">
+              <div style="flex:1;font-size:13px;font-weight:600;letter-spacing:-0.03em;line-height:1.35;color:rgb(74,45,132);">Participate in the upcoming <span style="font-weight:800;">HackOcto</span> to gain 200 pts.</div>
+              <button class="arrowbtn" style="width:42px;height:42px;flex:none;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(135deg,rgb(124,91,192),rgb(74,45,132));color:#fff;display:flex;align-items:center;justify-content:center;transition:filter .12s;">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </button>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- VARIANT 3: DETAILED ANALYTICS (FIGMA VARIANT 3) -->
+        <sc-if value="{{ isVariant3 }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div style="font-size:12.5px;letter-spacing:-0.02em;line-height:1.5;color:rgba(255,255,255,0.9);margin-top:12px;">Detailed breakdown of points earned across learning categories this week:</div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;margin-top:18px;">
+              <sc-for list="{{ myBreakdown }}" as="b" hint-placeholder-count="4">
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:#fff;margin-bottom:4px;">
+                    <span>{{ b.label }}</span>
+                    <span>{{ b.pts }} pts ({{ b.pct }}%)</span>
+                  </div>
+                  <div style="height:8px;border-radius:999px;background:rgba(255,255,255,0.2);overflow:hidden;">
+                    <div style="height:100%;width:{{ b.pct }}%;border-radius:999px;background:#fff;box-shadow:0 0 8px rgba(255,255,255,0.6);"></div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.2);">
+              <span style="font-size:13px;font-weight:600;color:#fff;">Total Score: {{ meTotalPts }} pts</span>
+              <button class="toggle-btn" onClick="{{ onToggleCardVariant }}" style="background:rgba(255,255,255,0.95);color:rgb(74,45,132);border:none;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;">Back to Overview</button>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+      <!-- TOP 3 PERFORMERS -->
+      <div style="flex:1.7 1 560px;min-width:400px;border-radius:26px;background:#fff;box-shadow:inset 0 0 0 1px rgb(226,226,229);padding:26px 28px;animation:fadeUp .45s ease both;">
+        <div style="display:flex;align-items:center;justify-content:flex-end;margin-bottom:16px;">
+          <div style="font-size:22px;font-weight:700;letter-spacing:-0.05em;color:rgb(30,28,45);">Top 3 performers</div>
+        </div>
+        <div style="display:flex;gap:22px;flex-wrap:wrap;">
+
+          <!-- Featured #1 -->
+          <div style="flex:1.1 1 300px;min-width:280px;display:flex;flex-direction:column;">
+            <div style="display:flex;align-items:flex-start;gap:16px;">
+              <div style="{{ champ.avatarStyle }}">{{ champ.initials }}</div>
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                  <div style="font-size:20px;font-weight:700;letter-spacing:-0.05em;color:rgb(24,22,40);">{{ champ.name }}</div>
+                  <div style="font-size:40px;font-weight:800;letter-spacing:-0.06em;color:rgb(224,224,230);line-height:0.8;">#1</div>
+                </div>
+                <div style="font-size:12.5px;letter-spacing:-0.02em;color:rgb(120,118,132);margin-top:3px;">{{ champ.desc }}</div>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-top:20px;padding-left:2px;">
+              <div>
+                <div style="font-size:17px;font-weight:700;letter-spacing:-0.04em;color:rgb(24,22,40);">{{ champ.wkFmt }} pts</div>
+                <div style="font-size:11px;letter-spacing:-0.01em;color:rgb(140,138,150);margin-top:2px;">this week</div>
+              </div>
+              <div>
+                <div style="font-size:17px;font-weight:700;letter-spacing:-0.04em;color:rgb(24,22,40);">{{ champ.hack }} pts</div>
+                <div style="font-size:11px;letter-spacing:-0.01em;color:rgb(140,138,150);margin-top:2px;">from hackathon</div>
+              </div>
+              <div>
+                <div style="font-size:14px;font-weight:700;letter-spacing:-0.03em;color:rgb(74,45,132);">{{ champ.strength }}</div>
+                <div style="font-size:11px;letter-spacing:-0.01em;color:rgb(140,138,150);margin-top:2px;">competitive strength</div>
+              </div>
+              <div>
+                <div style="font-size:17px;font-weight:700;letter-spacing:-0.04em;color:rgb(24,22,40);">{{ champ.contests }} contests</div>
+                <div style="font-size:11px;letter-spacing:-0.01em;color:rgb(140,138,150);margin-top:2px;">this week</div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;margin-top:20px;">
+              <sc-if value="{{ champ.li }}" hint-placeholder-val="{{ true }}"><div style="width:28px;height:28px;border-radius:8px;background:rgb(10,102,194);color:#fff;display:flex;align-items:center;justify-content:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56z"/></svg></div></sc-if>
+              <sc-if value="{{ champ.gh }}" hint-placeholder-val="{{ true }}"><div style="width:28px;height:28px;border-radius:8px;background:rgb(36,41,47);color:#fff;display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.05-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.23 0 4.63-2.81 5.65-5.49 5.95.43.37.81 1.1.81 2.22 0 1.6-.01 2.9-.01 3.29 0 .32.22.7.83.58C20.56 22.3 24 17.8 24 12.5 24 5.87 18.63.5 12 .5z"/></svg></div></sc-if>
+              <sc-if value="{{ champ.hr }}" hint-placeholder-val="{{ true }}"><div style="width:28px;height:28px;border-radius:8px;background:rgb(0,166,81);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;letter-spacing:-0.02em;">hr</div></sc-if>
+            </div>
+          </div>
+
+          <!-- #2 / #3 -->
+          <div style="flex:1 1 240px;min-width:230px;display:flex;flex-direction:column;gap:14px;">
+            <sc-for list="{{ runners }}" as="r" hint-placeholder-count="2">
+              <div style="display:flex;align-items:center;gap:13px;border-radius:18px;box-shadow:inset 0 0 0 1px rgb(232,232,236);padding:14px 16px;">
+                <div style="{{ r.avatarStyle }}">{{ r.initials }}</div>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-size:15px;font-weight:600;letter-spacing:-0.04em;color:rgb(24,22,40);">{{ r.name }}</div>
+                  <div style="font-size:11px;letter-spacing:-0.01em;color:rgb(140,138,150);margin-top:2px;line-height:1.3;">{{ r.desc }}</div>
+                  <div style="display:flex;gap:6px;margin-top:9px;">
+                    <sc-if value="{{ r.li }}" hint-placeholder-val="{{ true }}"><div style="width:24px;height:24px;border-radius:7px;background:rgb(10,102,194);color:#fff;display:flex;align-items:center;justify-content:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56z"/></svg></div></sc-if>
+                    <sc-if value="{{ r.gh }}" hint-placeholder-val="{{ true }}"><div style="width:24px;height:24px;border-radius:7px;background:rgb(36,41,47);color:#fff;display:flex;align-items:center;justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.05-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.23 0 4.63-2.81 5.65-5.49 5.95.43.37.81 1.1.81 2.22 0 1.6-.01 2.9-.01 3.29 0 .32.22.7.83.58C20.56 22.3 24 17.8 24 12.5 24 5.87 18.63.5 12 .5z"/></svg></div></sc-if>
+                    <sc-if value="{{ r.hr }}" hint-placeholder-val="{{ true }}"><div style="width:24px;height:24px;border-radius:7px;background:rgb(0,166,81);color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;">hr</div></sc-if>
+                  </div>
+                </div>
+                <div style="font-size:22px;font-weight:800;letter-spacing:-0.05em;color:rgb(224,224,230);align-self:flex-start;">{{ r.rankLabel }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div style="border-radius:26px;background:#fff;box-shadow:inset 0 0 0 1px rgb(226,226,229);padding:24px 28px 14px;animation:fadeUp .5s ease both;">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;">
+        <div style="flex:1;display:flex;align-items:center;gap:12px;height:48px;border-radius:999px;background:rgb(247,247,249);box-shadow:inset 0 0 0 1px rgb(232,232,236);padding:0 20px;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="rgb(160,160,168)" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+          <input value="{{ query }}" onInput="{{ onSearch }}" placeholder="Search by name" style="flex:1;border:none;outline:none;background:transparent;font-size:14.5px;letter-spacing:-0.03em;color:#111;" />
+        </div>
+        <button class="view" onClick="{{ onToggleExpand }}" style="width:44px;height:44px;flex:none;border-radius:50%;border:none;cursor:pointer;background:#fff;box-shadow:inset 0 0 0 1px rgb(226,226,229);color:rgb(90,88,100);display:flex;align-items:center;justify-content:center;transition:background .12s;" title="{{ expandTitle }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:130px 80px minmax(0,1fr) 110px 84px;gap:12px;padding:0 16px 14px;font-size:13px;font-weight:500;letter-spacing:-0.02em;color:rgb(120,118,132);border-bottom:1px solid rgb(237,237,240);">
+        <div>Rank Change</div><div>Rank</div><div>Username</div><div>Points</div><div style="text-align:right;">Details</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;">
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="7">
+          <div>
+            <div class="lbrow" style="{{ r.rowStyle }}">
+              <div style="display:flex;align-items:center;gap:7px;">
+                <span style="{{ r.arrowStyle }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">{{ r.arrowPath }}</svg></span>
+                <span style="font-size:15px;font-weight:500;letter-spacing:-0.03em;color:rgb(40,38,55);">{{ r.changeAbs }}</span>
+              </div>
+              <div style="font-size:15px;font-weight:500;letter-spacing:-0.03em;color:rgb(40,38,55);">{{ r.rank }}</div>
+              <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+                <div style="{{ r.avatarStyle }}">{{ r.initials }}</div>
+                <div style="min-width:0;">
+                  <div style="font-size:14.5px;font-weight:600;letter-spacing:-0.04em;color:rgb(24,22,40);display:flex;align-items:center;gap:8px;">{{ r.name }}<span style="{{ r.youChip }}">You</span></div>
+                  <div style="font-size:11px;letter-spacing:-0.01em;color:rgb(140,138,150);margin-top:2px;line-height:1.3;">{{ r.desc }}</div>
+                </div>
+              </div>
+              <div style="font-size:15px;font-weight:600;letter-spacing:-0.03em;color:rgb(24,22,40);">{{ r.wkFmt }}</div>
+              <div style="text-align:right;">
+                <button class="view" onClick="{{ r.onView }}" style="font-family:inherit;font-size:14px;font-weight:500;letter-spacing:-0.02em;color:rgb(47,106,207);background:transparent;border:none;padding:7px 12px;border-radius:9px;cursor:pointer;transition:background .12s;">{{ r.viewLabel }}</button>
+              </div>
+            </div>
+            <div style="{{ r.detailStyle }}">
+              <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;">
+                <sc-for list="{{ r.breakdown }}" as="b" hint-placeholder-count="4">
+                  <div style="min-width:150px;flex:1;">
+                    <div style="display:flex;justify-content:space-between;font-size:12px;letter-spacing:-0.02em;color:rgb(90,88,100);margin-bottom:6px;">
+                      <span>{{ b.label }}</span><span style="font-weight:600;color:rgb(40,38,55);">{{ b.value }}</span>
+                    </div>
+                    <div style="height:7px;border-radius:999px;background:rgb(237,237,240);overflow:hidden;">
+                      <div style="height:100%;width:{{ b.pct }}%;border-radius:999px;background:linear-gradient(90deg,rgb(95,183,234),rgb(107,131,206),rgb(101,70,162),rgb(74,45,132));"></div>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+        <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center;padding:48px 0;font-size:14px;letter-spacing:-0.02em;color:rgb(120,118,132);">No one matches "{{ query }}". Try another name.</div>
+        </sc-if>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1000}}">
+class Component extends DCLogic {
+  state = {
+    query: "", expanded: false, viewOpen: null, openFilter: null, cardVariant: "default",
+    filters: { category: "All", course: "All courses", branch: "All branches", period: "This week" },
+  };
+
+  roster() {
+    return [
+      { id:"ayushv", name:"Ayush Verma", desc:"Exploring AI, design, and technology.", branch:"B.Tech in AI", wk:1808, change:1,  hack:526, contests:3, strength:"High",   li:true,  gh:true,  hr:true  },
+      { id:"amar",   name:"Amar Mittal", desc:"Learning, creating, and growing every day.", branch:"B.Tech in AI", wk:986,  change:2,  hack:312, contests:2, strength:"High",   li:true,  gh:true,  hr:true  },
+      { id:"ayushr", name:"Ayush Roy",   desc:"Turning ideas into reality.", branch:"Mini MBA",     wk:940,  change:3,  hack:280, contests:2, strength:"Strong", li:true,  gh:true,  hr:true  },
+      { id:"diya",   name:"Diya Sharma", desc:"Building things that matter.", branch:"B.Tech in AI", wk:872,  change:-1, hack:210, contests:1, strength:"Strong", li:true,  gh:true,  hr:false },
+      { id:"kabir",  name:"Kabir Nair",  desc:"Curious about everything.", branch:"B.Tech in AI",    wk:815,  change:0,  hack:190, contests:1, strength:"Strong", li:false, gh:true,  hr:true  },
+      { id:"vivaan", name:"Vivaan Gupta",desc:"Shipping code, one commit at a time.", branch:"Mini MBA", wk:770, change:2, hack:160, contests:1, strength:"Steady", li:true,  gh:true,  hr:false },
+      { id:"jatin",  name:"Jatin Raghav",desc:"Learning, creating, and growing every day.", branch:"B.Tech in AI", wk:690, change:-1, hack:140, contests:1, strength:"Steady", li:true, gh:true, hr:true, me:true },
+      { id:"ananya", name:"Ananya Rao",  desc:"Designing for humans.", branch:"B.Tech in AI",       wk:655,  change:3,  hack:120, contests:1, strength:"Steady", li:true,  gh:false, hr:true  },
+      { id:"meera",  name:"Meera Iyer",  desc:"Data, models, and coffee.", branch:"Mini MBA",        wk:610,  change:0,  hack:100, contests:0, strength:"Steady", li:true,  gh:true,  hr:false },
+      { id:"rohan",  name:"Rohan Das",   desc:"Always experimenting.", branch:"B.Tech in AI",        wk:560,  change:2,  hack:80,  contests:0, strength:"Rising", li:false, gh:true,  hr:true  },
+      { id:"saanvi", name:"Saanvi Joshi",desc:"Big fan of clean systems.", branch:"Mini MBA",        wk:520,  change:-2, hack:60,  contests:0, strength:"Rising", li:true,  gh:true,  hr:false },
+      { id:"tara",   name:"Tara Menon",  desc:"Making the complex simple.", branch:"B.Tech in AI",   wk:480,  change:1,  hack:40,  contests:0, strength:"Rising", li:true,  gh:false, hr:true  },
+    ];
+  }
+
+  palette(i){
+    const g = [
+      "linear-gradient(135deg,#60c4f8,#4a2c88)","linear-gradient(135deg,#6e90dc,#5d3d9c)",
+      "linear-gradient(135deg,#7869c7,#4e308d)","linear-gradient(135deg,#95b5e9,#4a2c84)",
+      "linear-gradient(135deg,#7453b6,#2f6acf)","linear-gradient(135deg,#2f6acf,#7d5bc0)",
+      "linear-gradient(135deg,#6e90dc,#4a2c84)","linear-gradient(135deg,#60c4f8,#5d3d9c)",
+      "linear-gradient(135deg,#7d5bc0,#2f6acf)","linear-gradient(135deg,#5f5bea,#4a2c88)",
+      "linear-gradient(135deg,#4a90d9,#7453b6)","linear-gradient(135deg,#7869c7,#2f6acf)",
+    ];
+    return g[i % g.length];
+  }
+  initials(n){ return n.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase(); }
+  fmt(n){ return n.toLocaleString("en-US"); }
+  avatar(i,size){ return `width:${size}px;height:${size}px;flex:none;border-radius:50%;background:${this.palette(i)};display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:${Math.round(size*0.36)}px;letter-spacing:-0.02em;`; }
+
+  renderVals(){
+    const { query, expanded, viewOpen, openFilter, filters, cardVariant } = this.state;
+    const periodF = { "This week":1, "This month":4.1, "All time":21 }[filters.period] || 1;
+    const catF = { All:1, Coding:0.4, Quizzes:0.25, Assignments:0.2, Contests:0.15 }[filters.category] || 1;
+
+    // build + filter
+    let list = this.roster().map((s,i)=>({ ...s, ci:i, pts: Math.round(s.wk * periodF * catF) }));
+    if (filters.branch !== "All branches") list = list.filter(s => s.branch === filters.branch);
+    list.sort((a,b)=>b.pts-a.pts);
+    list.forEach((s,i)=>s.rank=i+1);
+
+    const displayTotal = 199;
+    const me = list.find(s=>s.me) || list[list.length-1];
+
+    const isDefaultVariant = cardVariant === "default";
+    const isVariant3 = cardVariant === "variant3";
+    const cardVariantLabel = isDefaultVariant ? "View Details" : "Overview";
+    const onToggleCardVariant = () => this.setState({ cardVariant: isDefaultVariant ? "variant3" : "default" });
+
+    const meTotalPts = me.pts || 690;
+    const myBreakdown = [
+      { label: "Coding Challenges", pts: Math.round(meTotalPts * 0.40), pct: 40 },
+      { label: "Weekly Quizzes", pts: Math.round(meTotalPts * 0.25), pct: 25 },
+      { label: "Contests & Hackathons", pts: Math.round(meTotalPts * 0.20), pct: 20 },
+      { label: "Course Assignments", pts: Math.round(meTotalPts * 0.15), pct: 15 },
+    ];
+
+    // top 3
+    const top = list.slice(0,3);
+    const champ0 = top[0] || {};
+    const champ = {
+      name: champ0.name, desc: champ0.desc, initials: this.initials(champ0.name||""),
+      avatarStyle: this.avatar(champ0.ci||0, 64) + "box-shadow:0 6px 16px rgba(101,70,162,0.28);",
+      wkFmt: this.fmt(champ0.pts||0), hack: champ0.hack, contests: champ0.contests, strength: champ0.strength,
+      li: !!champ0.li, gh: !!champ0.gh, hr: !!champ0.hr,
+    };
+    const runners = top.slice(1).map(s=>({
+      name:s.name, desc:s.desc, initials:this.initials(s.name),
+      avatarStyle: this.avatar(s.ci,46), rankLabel:"#"+s.rank,
+      li:!!s.li, gh:!!s.gh, hr:!!s.hr,
+    }));
+
+    // table
+    const q = query.trim().toLowerCase();
+    let shown = q ? list.filter(s=>s.name.toLowerCase().includes(q)) : list;
+    if (!expanded && !q) shown = shown.slice(0,7);
+
+    const rows = shown.map(s=>{
+      const isMe = !!s.me;
+      const up = s.change > 0, down = s.change < 0;
+      const arrowColor = up ? "rgb(34,160,94)" : down ? "rgb(226,71,71)" : "rgb(170,170,178)";
+      const arrowPath = up ? '<path d="M12 5l7 8H5z"/>' : down ? '<path d="M12 19l-7-8h14z"/>' : '<rect x="6" y="11" width="12" height="2.4" rx="1"/>';
+      const open = viewOpen === s.id;
+      const bd = [
+        { label:"Coding",      v:Math.round(s.pts*0.4) },
+        { label:"Quizzes",     v:Math.round(s.pts*0.25) },
+        { label:"Contests",    v:Math.round(s.pts*0.2) },
+        { label:"Assignments", v:Math.round(s.pts*0.15) },
+      ];
+      const maxv = Math.max(...bd.map(b=>b.v),1);
+      return {
+        rank:s.rank, name:s.name, desc:s.desc, initials:this.initials(s.name),
+        wkFmt:this.fmt(s.pts), changeAbs:Math.abs(s.change),
+        arrowPath, arrowStyle:`color:${arrowColor};display:flex;`,
+        avatarStyle:this.avatar(s.ci,40),
+        youChip: isMe ? "font-size:9px;font-weight:600;letter-spacing:0.02em;color:#fff;background:rgb(47,106,207);padding:2px 7px;border-radius:999px;" : "display:none;",
+        rowStyle:`display:grid;grid-template-columns:130px 80px minmax(0,1fr) 110px 84px;gap:12px;align-items:center;padding:15px 16px;border-radius:16px;border-bottom:1px solid rgb(242,242,244);transition:background .12s;${isMe?"background:rgba(47,106,207,0.05);box-shadow:inset 0 0 0 1.5px rgba(47,106,207,0.4);":""}`,
+        onView:()=>this.setState({ viewOpen: open ? null : s.id }),
+        viewLabel: open ? "Hide" : "View",
+        detailStyle: open
+          ? "max-height:220px;opacity:1;transition:max-height .3s ease,opacity .3s ease;overflow:hidden;padding:6px 18px 20px;"
+          : "max-height:0;opacity:0;overflow:hidden;transition:max-height .25s ease,opacity .2s ease;padding:0 18px;",
+        breakdown: bd.map(b=>({ label:b.label, value:this.fmt(b.v), pct: Math.max(5, Math.round(b.v/maxv*100)) })),
+      };
+    });
+
+    // filter pills
+    const caretOpen = "width:22px;height:22px;border-radius:50%;background:rgb(30,28,45);color:#fff;display:flex;align-items:center;justify-content:center;transform:rotate(90deg);transition:transform .15s;";
+    const caretIdle = "width:22px;height:22px;border-radius:50%;background:rgb(30,28,45);color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .15s;";
+    const menuBase = "position:absolute;top:calc(100% + 8px);left:0;min-width:200px;background:#fff;border-radius:16px;box-shadow:0 12px 30px rgba(11,9,32,0.16),inset 0 0 0 1px rgb(232,232,236);padding:8px;z-index:60;";
+    const defs = [
+      { key:"category", label:"Category",    options:["All","Coding","Quizzes","Assignments","Contests"] },
+      { key:"course",   label:"Course",      options:["All courses","Intro to Programming","Mathematic II","FullStack Dev","Differential Equations"] },
+      { key:"branch",   label:"Branch",      options:["All branches","B.Tech in AI","Mini MBA"] },
+      { key:"period",   label:"Time Period", options:["This week","This month","All time"] },
+    ];
+    const filterPills = defs.map(d=>{
+      const isOpen = openFilter === d.key;
+      return {
+        label: d.label,
+        caretStyle: isOpen ? caretOpen : caretIdle,
+        onToggle: ()=>this.setState({ openFilter: isOpen ? null : d.key }),
+        menuStyle: isOpen ? menuBase : "display:none;",
+        options: d.options.map(o=>{
+          const sel = filters[d.key] === o;
+          return {
+            label:o, selected:sel,
+            style:`display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border:none;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:${sel?600:500};letter-spacing:-0.02em;color:${sel?"rgb(47,106,207)":"rgb(50,48,62)"};background:${sel?"rgb(244,247,252)":"transparent"};padding:10px 12px;border-radius:10px;transition:background .12s;`,
+            onClick:()=>this.setState({ filters:{ ...filters, [d.key]: o }, openFilter:null, viewOpen:null }),
+          };
+        }),
+      };
+    });
+
+    return {
+      filters: filterPills,
+      overlayStyle: openFilter ? "position:fixed;inset:0;z-index:30;" : "display:none;",
+      onCloseMenus: ()=>this.setState({ openFilter:null }),
+      myRankStr: "#" + String(me.rank).padStart(2,"0") + "/" + displayTotal,
+      champ, runners,
+      rows, empty: rows.length===0, query,
+      isDefaultVariant, isVariant3, cardVariantLabel, onToggleCardVariant,
+      meTotalPts, myBreakdown,
+      onSearch:(e)=>this.setState({ query:e.target.value, viewOpen:null }),
+      expanded, onToggleExpand:()=>this.setState({ expanded: !expanded }),
+      expandTitle: expanded ? "Show fewer" : "Show all",
+    };
+  }
+}
+</script>
+</body>
+</html>

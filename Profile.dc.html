@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;color:rgb(24,22,40);background:#fff}
+  a{color:rgb(124,91,192);text-decoration:none}
+  a:hover{color:rgb(74,45,132)}
+  input{font-family:inherit}
+  ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:rgb(223,223,223);border-radius:20px}
+  .tab{position:relative;cursor:pointer;transition:color .14s;}
+  .primary:hover{filter:brightness(0.96)}
+  .ghost:hover{background:rgb(245,245,247)}
+  .field{transition:box-shadow .15s}.field:focus-within{box-shadow:inset 0 0 0 1.5px rgb(124,91,192)}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</helmet>
+<div style="display:flex;min-height:100vh;width:100%;background:#fff;">
+  <dc-import name="Sidebar" active="Profile" hint-size="320px,100vh" style="flex:none;"></dc-import>
+
+  <main style="flex:1;min-width:0;background:rgb(245,245,246);box-shadow:inset 1px 0 0 rgb(218,218,218);padding:44px clamp(26px,3.4vw,52px) 64px;">
+
+    <!-- header -->
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:26px;">
+      <div style="width:52px;height:52px;flex:none;border-radius:15px;background:linear-gradient(135deg,rgb(138,56,245),rgb(74,45,132));display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 20px rgba(101,70,162,0.3);">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5a6 6 0 0 1 11 0"/></svg>
+      </div>
+      <div>
+        <h1 style="font-size:30px;font-weight:700;letter-spacing:-0.05em;line-height:1;color:rgb(24,22,40);">My Profile</h1>
+        <p style="font-size:13.5px;letter-spacing:-0.03em;color:rgb(120,118,132);margin-top:6px;">Manage your account settings and preferences.</p>
+      </div>
+    </div>
+
+    <!-- tabs -->
+    <div style="display:flex;gap:30px;border-bottom:1px solid rgb(228,228,232);margin-bottom:28px;">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+        <div class="tab" onClick="{{ t.onClick }}" style="{{ t.style }}">
+          {{ t.label }}
+          <sc-if value="{{ t.active }}" hint-placeholder-val="{{ false }}">
+            <span style="position:absolute;left:0;right:0;bottom:-1px;height:2.5px;border-radius:3px;background:rgb(124,91,192);"></span>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- ===== PROFILE TAB ===== -->
+    <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:26px;animation:fadeUp .3s ease both;">
+
+        <!-- identity card -->
+        <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px rgb(230,230,233);padding:22px 26px;">
+          <div style="width:76px;height:76px;flex:none;border-radius:18px;background:linear-gradient(135deg,rgb(110,144,220),rgb(74,45,132));display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;font-weight:700;letter-spacing:-0.02em;box-shadow:0 8px 20px rgba(101,70,162,0.26);">JR</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:22px;font-weight:700;letter-spacing:-0.05em;color:rgb(24,22,40);">Jatin Raghav</div>
+            <div style="font-size:14px;letter-spacing:-0.03em;color:rgb(120,118,132);margin-top:2px;">jraj137@gmail.com</div>
+            <div style="font-size:13px;letter-spacing:-0.02em;color:rgb(150,148,162);margin-top:2px;">Student</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+            <button class="ghost" onClick="{{ onChangePhoto }}" style="font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:-0.03em;color:rgb(124,91,192);background:#fff;box-shadow:inset 0 0 0 1px rgb(224,216,244);border:none;padding:10px 18px;border-radius:10px;cursor:pointer;transition:background .12s;">Change photo</button>
+            <span style="font-size:11.5px;letter-spacing:-0.02em;color:rgb(160,158,172);">{{ photoHint }}</span>
+          </div>
+        </div>
+
+        <!-- info sections -->
+        <sc-for list="{{ sections }}" as="s" hint-placeholder-count="5">
+          <div>
+            <div style="font-size:12px;font-weight:600;letter-spacing:0.12em;color:rgb(160,166,180);padding:0 2px 12px;border-bottom:1px solid rgb(232,232,236);margin-bottom:16px;">{{ s.title }}</div>
+            <div style="border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px rgb(230,230,233);padding:24px 28px;">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px 32px;">
+                <sc-for list="{{ s.fields }}" as="f" hint-placeholder-count="6">
+                  <div style="{{ f.wrap }}">
+                    <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;color:rgb(160,166,180);margin-bottom:6px;">{{ f.label }}</div>
+                    <div style="font-size:15px;font-weight:500;letter-spacing:-0.03em;color:rgb(30,28,45);line-height:1.4;">{{ f.value }}</div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+
+        <!-- LinkedIn -->
+        <div style="border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px rgb(230,230,233);padding:24px 28px;">
+          <div style="display:flex;align-items:flex-start;gap:14px;">
+            <div style="width:40px;height:40px;flex:none;border-radius:11px;background:rgb(10,102,194);color:#fff;display:flex;align-items:center;justify-content:center;"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56z"/></svg></div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:16px;font-weight:700;letter-spacing:-0.04em;">LinkedIn</div>
+              <div style="font-size:12.5px;letter-spacing:-0.02em;color:rgb(120,118,132);margin-top:2px;">Add your LinkedIn profile so classmates can connect with you from the leaderboard.</div>
+            </div>
+          </div>
+          <sc-if value="{{ liAdded }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;border-radius:12px;background:rgb(249,249,250);box-shadow:inset 0 0 0 1px rgb(232,232,236);padding:13px 16px;">
+              <a href="#" style="font-size:13.5px;letter-spacing:-0.02em;color:rgb(47,106,207);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ liValue }}</a>
+              <span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:rgb(28,140,80);background:rgba(34,170,94,0.12);padding:4px 11px;border-radius:999px;flex:none;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Added</span>
+            </div>
+          </sc-if>
+          <div style="margin-top:16px;">
+            <label style="display:block;font-size:12.5px;font-weight:500;letter-spacing:-0.02em;color:rgb(90,88,105);margin-bottom:7px;">LinkedIn profile URL</label>
+            <div class="field" style="display:flex;align-items:center;height:46px;border-radius:11px;background:#fff;box-shadow:inset 0 0 0 1px rgb(226,226,230);padding:0 14px;">
+              <input value="{{ liDraft }}" onInput="{{ onLiInput }}" placeholder="https://www.linkedin.com/in/username" style="flex:1;border:none;outline:none;background:transparent;font-size:14px;letter-spacing:-0.02em;color:rgb(24,22,40);" />
+            </div>
+            <div style="display:flex;gap:10px;margin-top:14px;">
+              <button class="primary" onClick="{{ onLiUpdate }}" style="display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:-0.03em;color:#fff;background:rgb(47,106,207);border:none;padding:10px 18px;border-radius:10px;cursor:pointer;transition:filter .12s;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Update link</button>
+              <button class="ghost" onClick="{{ onLiClear }}" style="font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:-0.03em;color:rgb(60,58,72);background:#fff;box-shadow:inset 0 0 0 1px rgb(226,226,230);border:none;padding:10px 18px;border-radius:10px;cursor:pointer;transition:background .12s;">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Codeforces + GitHub -->
+        <sc-for list="{{ integrations }}" as="ig" hint-placeholder-count="2">
+          <div style="border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px rgb(230,230,233);padding:24px 28px;">
+            <div style="display:flex;align-items:flex-start;gap:14px;">
+              <div style="{{ ig.iconWrap }}">{{ ig.iconEl }}</div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:16px;font-weight:700;letter-spacing:-0.04em;">{{ ig.name }}</div>
+                <div style="font-size:12.5px;letter-spacing:-0.02em;color:rgb(120,118,132);margin-top:2px;">{{ ig.desc }}</div>
+              </div>
+            </div>
+            <div style="margin-top:18px;border-radius:14px;background:rgb(250,250,251);box-shadow:inset 0 0 0 1px rgb(234,234,238);padding:18px 20px;">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+                <div>
+                  <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;color:rgb(160,166,180);">{{ ig.handleLabel }}</div>
+                  <div style="font-size:16px;font-weight:700;letter-spacing:-0.04em;color:rgb(24,22,40);margin-top:4px;display:flex;align-items:center;gap:7px;">{{ ig.handle }}<a href="#" style="display:flex;color:rgb(150,148,162);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><polyline points="8 7 17 7 17 16"/></svg></a></div>
+                </div>
+                <span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:rgb(28,140,80);background:rgba(34,170,94,0.12);padding:4px 11px;border-radius:999px;flex:none;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><polyline points="9 12 11 14 15 10"/></svg>Connected</span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:16px;margin-top:18px;">
+                <sc-for list="{{ ig.stats }}" as="st" hint-placeholder-count="3">
+                  <div>
+                    <div style="font-size:12.5px;letter-spacing:-0.02em;color:rgb(120,118,132);">{{ st.label }}</div>
+                    <div style="font-size:18px;font-weight:700;letter-spacing:-0.04em;color:rgb(24,22,40);margin-top:3px;">{{ st.value }}</div>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="font-size:12px;letter-spacing:-0.02em;color:rgb(150,148,162);margin-top:16px;">{{ ig.synced }}</div>
+            </div>
+            <button class="ghost" onClick="{{ ig.onReconnect }}" style="display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:-0.03em;color:rgb(40,38,55);background:#fff;box-shadow:inset 0 0 0 1px rgb(226,226,230);border:none;padding:10px 18px;border-radius:10px;cursor:pointer;transition:background .12s;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 4 21 9 16 9"/></svg>{{ ig.reconnectLabel }}</button>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- ===== PASSWORD TAB ===== -->
+    <sc-if value="{{ isPassword }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;animation:fadeUp .3s ease both;">
+        <div style="flex:2 1 460px;min-width:0;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px rgb(230,230,233);padding:28px 30px;">
+          <div style="font-size:19px;font-weight:700;letter-spacing:-0.05em;">Change password</div>
+          <div style="font-size:13px;letter-spacing:-0.02em;color:rgb(120,118,132);margin-top:5px;margin-bottom:24px;">Ensure your account is using a strong password to stay secure.</div>
+
+          <label style="display:block;font-size:13px;font-weight:600;letter-spacing:-0.02em;color:rgb(40,38,55);margin-bottom:8px;">Current password</label>
+          <div class="field" style="display:flex;align-items:center;height:48px;border-radius:11px;background:#fff;box-shadow:inset 0 0 0 1px rgb(226,226,230);padding:0 14px;margin-bottom:18px;">
+            <input value="{{ pwCur }}" onInput="{{ onPwCur }}" type="{{ curType }}" placeholder="Enter current password" style="flex:1;border:none;outline:none;background:transparent;font-size:14px;letter-spacing:0.04em;color:rgb(24,22,40);" />
+            <button onClick="{{ onCurEye }}" style="border:none;background:transparent;cursor:pointer;color:rgb(150,148,162);display:flex;">{{ curEye }}</button>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div>
+              <label style="display:block;font-size:13px;font-weight:600;letter-spacing:-0.02em;color:rgb(40,38,55);margin-bottom:8px;">New password</label>
+              <div class="field" style="display:flex;align-items:center;height:48px;border-radius:11px;background:#fff;box-shadow:inset 0 0 0 1px rgb(226,226,230);padding:0 14px;">
+                <input value="{{ pwNew }}" onInput="{{ onPwNew }}" type="{{ newType }}" placeholder="Enter new password" style="flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:14px;letter-spacing:0.04em;color:rgb(24,22,40);" />
+                <button onClick="{{ onNewEye }}" style="border:none;background:transparent;cursor:pointer;color:rgb(150,148,162);display:flex;">{{ newEye }}</button>
+              </div>
+            </div>
+            <div>
+              <label style="display:block;font-size:13px;font-weight:600;letter-spacing:-0.02em;color:rgb(40,38,55);margin-bottom:8px;">Confirm password</label>
+              <div class="field" style="display:flex;align-items:center;height:48px;border-radius:11px;background:#fff;box-shadow:inset 0 0 0 1px rgb(226,226,230);padding:0 14px;">
+                <input value="{{ pwCon }}" onInput="{{ onPwCon }}" type="{{ newType }}" placeholder="Confirm new password" style="flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:14px;letter-spacing:0.04em;color:rgb(24,22,40);" />
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:flex-end;gap:14px;margin-top:22px;">
+            <span style="{{ pwMsgStyle }}">{{ pwMsg }}</span>
+            <button class="primary" onClick="{{ onPwSave }}" style="{{ pwSaveStyle }}">Update password</button>
+          </div>
+        </div>
+
+        <div style="flex:1 1 280px;min-width:250px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px rgb(230,230,233);padding:28px 30px;">
+          <div style="font-size:18px;font-weight:700;letter-spacing:-0.05em;margin-bottom:20px;">Password requirements</div>
+          <div style="display:flex;flex-direction:column;gap:15px;">
+            <sc-for list="{{ pwReqs }}" as="rq" hint-placeholder-count="4">
+              <div style="display:flex;align-items:center;gap:11px;">
+                <span style="{{ rq.iconStyle }}">{{ rq.iconEl }}</span>
+                <span style="{{ rq.textStyle }}">{{ rq.label }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ===== NOTIFICATIONS TAB ===== -->
+    <sc-if value="{{ isNotif }}" hint-placeholder-val="{{ false }}">
+      <div style="animation:fadeUp .3s ease both;">
+        <sc-if value="{{ notifEmpty }}" hint-placeholder-val="{{ true }}">
+          <div style="border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px rgb(230,230,233);padding:64px 30px;text-align:center;">
+            <div style="width:56px;height:56px;margin:0 auto 18px;border-radius:16px;background:rgba(124,91,192,0.1);display:flex;align-items:center;justify-content:center;color:rgb(124,91,192);"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
+            <div style="font-size:19px;font-weight:700;letter-spacing:-0.04em;">Notification preferences not configured</div>
+            <div style="font-size:14px;letter-spacing:-0.02em;color:rgb(120,118,132);margin-top:8px;">Set up default preferences for your Student role to start receiving updates.</div>
+            <button class="primary" onClick="{{ onCreatePrefs }}" style="margin-top:22px;font-family:inherit;font-size:14px;font-weight:600;letter-spacing:-0.03em;color:#fff;background:rgb(138,56,245);border:none;padding:13px 24px;border-radius:11px;cursor:pointer;transition:filter .12s;">Create preferences</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ notifReady }}" hint-placeholder-val="{{ false }}">
+          <div style="border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px rgb(230,230,233);padding:26px 30px;">
+            <div style="font-size:18px;font-weight:700;letter-spacing:-0.05em;margin-bottom:4px;">Notification preferences</div>
+            <div style="font-size:13px;letter-spacing:-0.02em;color:rgb(120,118,132);margin-bottom:22px;">Choose how you'd like to hear about each type of update.</div>
+            <div style="display:grid;grid-template-columns:1fr 88px 88px;gap:12px;padding:0 4px 12px;border-bottom:1px solid rgb(235,235,238);font-size:11px;font-weight:600;letter-spacing:0.08em;color:rgb(160,166,180);">
+              <div>TYPE</div><div style="text-align:center;">EMAIL</div><div style="text-align:center;">PUSH</div>
+            </div>
+            <sc-for list="{{ prefs }}" as="p" hint-placeholder-count="4">
+              <div style="display:grid;grid-template-columns:1fr 88px 88px;gap:12px;align-items:center;padding:16px 4px;border-bottom:1px solid rgb(242,242,244);">
+                <div>
+                  <div style="font-size:14.5px;font-weight:600;letter-spacing:-0.03em;color:rgb(30,28,45);">{{ p.label }}</div>
+                  <div style="font-size:12px;letter-spacing:-0.02em;color:rgb(140,138,152);margin-top:2px;">{{ p.desc }}</div>
+                </div>
+                <div style="display:flex;justify-content:center;"><button onClick="{{ p.onEmail }}" style="{{ p.emailStyle }}"><span style="{{ p.emailKnob }}"></span></button></div>
+                <div style="display:flex;justify-content:center;"><button onClick="{{ p.onPush }}" style="{{ p.pushStyle }}"><span style="{{ p.pushKnob }}"></span></button></div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <!-- ===== ROLES TAB ===== -->
+    <sc-if value="{{ isRoles }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:16px;max-width:640px;animation:fadeUp .3s ease both;">
+        <div style="font-size:13.5px;letter-spacing:-0.02em;color:rgb(120,118,132);margin-bottom:4px;">You're signed in as <span style="font-weight:600;color:rgb(40,38,55);">Student</span>. Switch roles anytime.</div>
+        <sc-for list="{{ roleCards }}" as="r" hint-placeholder-count="3">
+          <div style="{{ r.wrap }}">
+            <div style="{{ r.iconWrap }}">{{ r.iconEl }}</div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:17px;font-weight:700;letter-spacing:-0.04em;color:rgb(24,22,40);">{{ r.title }}</div>
+              <div style="font-size:13px;letter-spacing:-0.02em;color:rgb(120,118,132);margin-top:2px;">{{ r.desc }}</div>
+            </div>
+            <span style="{{ r.badgeStyle }}">{{ r.badge }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1100}}">
+class Component extends DCLogic {
+  state = {
+    tab: "Profile", photoHint: "JPG, PNG (max. 2MB)",
+    liAdded: true, liValue: "https://www.linkedin.com/in/jatin-raghav", liDraft: "https://www.linkedin.com/in/jatin-raghav",
+    cfSynced: "Connected: Jul 08, 2026 · Last synced: Jul 21, 2026",
+    ghSynced: "Connected: Jul 09, 2026 · Last synced: Jul 21, 2026",
+    pwCur:"", pwNew:"", pwCon:"", curShow:false, newShow:false, pwMsg:"", pwErr:false,
+    notif:"empty",
+    prefs: [
+      { key:"assign", label:"Assignments", desc:"New tasks and due-date reminders", email:true,  push:true  },
+      { key:"grades", label:"Grades", desc:"When your work is graded", email:true,  push:false },
+      { key:"events", label:"Events", desc:"Campus happenings and competitions", email:false, push:true  },
+      { key:"announce",label:"Announcements", desc:"School-wide notices", email:true,  push:true  },
+    ],
+  };
+
+  svg(paths, size, stroke){
+    const R = React.createElement;
+    return R("svg", { width:size, height:size, viewBox:"0 0 24 24", fill:"none", stroke:stroke, strokeWidth:2, strokeLinecap:"round", strokeLinejoin:"round" },
+      ...paths.map((d,i)=>R("path",{key:i,d})));
+  }
+  brand(name){
+    const R = React.createElement;
+    if (name==="cf") return R("svg",{width:21,height:21,viewBox:"0 0 24 24",fill:"currentColor"},
+      R("path",{key:0,d:"M8 21h8M12 17v4M6 4h12v5a6 6 0 0 1-12 0z"}));
+    return R("svg",{width:21,height:21,viewBox:"0 0 24 24",fill:"currentColor"},
+      R("path",{key:0,d:"M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.05-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.23 0 4.63-2.81 5.65-5.49 5.95.43.37.81 1.1.81 2.22 0 1.6-.01 2.9-.01 3.29 0 .32.22.7.83.58C20.56 22.3 24 17.8 24 12.5 24 5.87 18.63.5 12 .5z"}));
+  }
+
+  renderVals(){
+    const tab = this.state.tab;
+    const mkTab = (label)=>{
+      const on = tab===label;
+      return { label, active:on, onClick:()=>this.setState({ tab:label }),
+        style:`padding:0 2px 14px;font-size:15px;font-weight:${on?600:500};letter-spacing:-0.03em;color:${on?"rgb(124,91,192)":"rgb(120,118,132)"};` };
+    };
+
+    // profile sections
+    const F = (label,value,wide)=>({ label, value, wrap: wide?"grid-column:1/-1;":"" });
+    const sections = [
+      { title:"BASIC INFORMATION", fields:[
+        F("FULL NAME","Jatin Raghav"), F("GENDER","Male"), F("NATIONALITY","India"),
+        F("EMAIL ADDRESS","jraj137@gmail.com"), F("DATE OF BIRTH","14 March 2007"), F("BLOOD GROUP","O+"),
+        F("PHONE NUMBER","+91 98765 43210"), F("FULL ADDRESS","Hostel Block C, Zenith Campus, Pune") ] },
+      { title:"EMERGENCY CONTACTS", fields:[
+        F("FATHER NAME","Rajesh Raghav"), F("FATHER PHONE","+91 98111 22233") ] },
+      { title:"ACADEMICS", fields:[
+        F("ROLL NUMBER","ZAI001"), F("YEAR","1st Year"), F("SECTION","Section A"),
+        F("SEMESTER","Semester 1"), F("ADMISSION YEAR","2026"), F("GRADUATION YEAR","2030"),
+        F("BRANCH","B.Tech in AI (ZAI)") ] },
+      { title:"ACCOMMODATION", fields:[
+        F("RESIDENCY","Hostel"), F("HOSTEL","Block C"), F("ROOM NUMBER","C-214"), F("STATUS","Active") ] },
+      { title:"SCHOOL INFORMATION", fields:[
+        F("SCHOOL NAME","Zenith School of AI"), F("SCHOOL CODE","ZCOAI"), F("CERTIFICATION","AICTE"),
+        F("ADDRESS","KR Mangalam University, Sohna Road, Gurgaon", true),
+        F("DESCRIPTION","B.Tech in AI with Mini MBA at Zenith School of AI — NAAC A accredited, with internships, industry projects, and strong placements.", true),
+        F("STATUS","Active") ] },
+    ];
+
+    const integrations = [
+      { key:"cf", name:"Codeforces", desc:"Link your profile to earn bonus leaderboard points based on your rating.",
+        iconWrap:"width:40px;height:40px;flex:none;border-radius:11px;background:rgba(230,160,30,0.14);color:rgb(200,140,20);display:flex;align-items:center;justify-content:center;",
+        iconEl:this.brand("cf"), handleLabel:"HANDLE", handle:"jatin_r",
+        stats:[{label:"Current rating",value:"1,284"},{label:"Max rating",value:"1,402"},{label:"Rank",value:"Pupil"}],
+        synced:this.state.cfSynced, reconnectLabel:"Reconnect Codeforces", onReconnect:()=>this.setState({ cfSynced:"Connected: Jul 08, 2026 · Last synced: just now" }) },
+      { key:"gh", name:"GitHub", desc:"Connect your GitHub account to earn 2 leaderboard points for every public commit you push.",
+        iconWrap:"width:40px;height:40px;flex:none;border-radius:11px;background:rgb(36,41,47);color:#fff;display:flex;align-items:center;justify-content:center;",
+        iconEl:this.brand("gh"), handleLabel:"USERNAME", handle:"@jatin-raghav",
+        stats:[{label:"Commits credited",value:"128"},{label:"Points from GitHub",value:"256"},{label:"Streak",value:"12 days"}],
+        synced:this.state.ghSynced, reconnectLabel:"Reconnect GitHub", onReconnect:()=>this.setState({ ghSynced:"Connected: Jul 09, 2026 · Last synced: just now" }) },
+    ];
+
+    // password requirements (live)
+    const np = this.state.pwNew;
+    const reqs = [
+      { label:"At least 8 characters long", ok: np.length>=8 },
+      { label:"Mix of uppercase and lowercase letters", ok:/[a-z]/.test(np)&&/[A-Z]/.test(np) },
+      { label:"At least one number", ok:/[0-9]/.test(np) },
+      { label:"At least one special character", ok:/[^A-Za-z0-9]/.test(np) },
+    ];
+    const pwReqs = reqs.map(r=>({
+      label:r.label,
+      iconStyle:`width:20px;height:20px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:${r.ok?"rgb(34,170,94)":"rgb(224,224,228)"};transition:background .2s;`,
+      iconEl: this.svg(r.ok?["M20 6 9 17l-5-5"]:["M18 6 6 18","M6 6l12 12"], 12, "#fff"),
+      textStyle:`font-size:13.5px;letter-spacing:-0.02em;color:${r.ok?"rgb(40,38,55)":"rgb(140,138,152)"};`,
+    }));
+    const allOk = reqs.every(r=>r.ok);
+    const pwValid = allOk && this.state.pwCur && this.state.pwNew===this.state.pwCon;
+
+    const savePw = ()=>{
+      if (!this.state.pwCur){ this.setState({pwMsg:"Enter your current password.",pwErr:true}); return; }
+      if (!allOk){ this.setState({pwMsg:"New password doesn't meet requirements.",pwErr:true}); return; }
+      if (this.state.pwNew!==this.state.pwCon){ this.setState({pwMsg:"Passwords don't match.",pwErr:true}); return; }
+      this.setState({ pwCur:"",pwNew:"",pwCon:"",pwMsg:"Password updated.",pwErr:false });
+    };
+
+    // roles
+    const roleDefs = [
+      { key:"student", title:"Student", desc:"Access your courses, assignments and schedule", color:"rgb(47,106,207)", tint:"rgba(47,106,207,0.10)", current:true,
+        icon:["M22 10 12 5 2 10l10 5 10-5Z","M6 12v5c0 1 2.7 3 6 3s6-2 6-3v-5"] },
+      { key:"teacher", title:"Teacher", desc:"Manage courses, grades and student progress", color:"rgb(28,150,90)", tint:"rgba(34,170,94,0.12)", current:false,
+        icon:["M2 5.5A2.5 2.5 0 0 1 4.5 3H11v16H4.5A2.5 2.5 0 0 0 2 21z","M22 5.5A2.5 2.5 0 0 0 19.5 3H13v16h6.5a2.5 2.5 0 0 1 2.5 2"] },
+      { key:"admin", title:"Admin", desc:"Manage users, branches and school settings", color:"rgb(124,91,192)", tint:"rgba(124,91,192,0.12)", current:false,
+        icon:["M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z","m9 12 2 2 4-4"] },
+    ];
+    const roleCards = roleDefs.map(r=>({
+      title:r.title, desc:r.desc,
+      wrap:`display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 ${r.current?"1.6px rgb(124,91,192)":"1px rgb(230,230,233)"};${r.current?"":"cursor:pointer;"}`,
+      iconWrap:`width:48px;height:48px;flex:none;border-radius:13px;background:${r.tint};display:flex;align-items:center;justify-content:center;`,
+      iconEl:this.svg(r.icon,24,r.color),
+      badge:r.current?"Current":"Switch",
+      badgeStyle:r.current
+        ? "font-size:12px;font-weight:600;letter-spacing:-0.02em;color:rgb(74,45,132);background:rgba(124,91,192,0.12);padding:6px 14px;border-radius:999px;"
+        : "font-size:12px;font-weight:600;letter-spacing:-0.02em;color:rgb(120,118,132);background:rgb(245,245,247);padding:6px 14px;border-radius:999px;",
+    }));
+
+    // notif toggle helper
+    const toggle = (key,ch)=>()=>this.setState({ prefs: this.state.prefs.map(p=>p.key===key?{...p,[ch]:!p[ch]}:p) });
+    const sw = (on)=>`width:44px;height:26px;border-radius:999px;border:none;cursor:pointer;position:relative;background:${on?"rgb(138,56,245)":"rgb(220,220,226)"};transition:background .18s;`;
+    const knob = (on)=>`position:absolute;top:3px;left:${on?"21px":"3px"};width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.2);transition:left .18s;`;
+    const prefs = this.state.prefs.map(p=>({
+      label:p.label, desc:p.desc,
+      emailStyle:sw(p.email), emailKnob:knob(p.email), onEmail:toggle(p.key,"email"),
+      pushStyle:sw(p.push), pushKnob:knob(p.push), onPush:toggle(p.key,"push"),
+    }));
+
+    return {
+      tabs:["Profile","Password","Notifications","Roles"].map(mkTab),
+      isProfile: tab==="Profile", isPassword: tab==="Password", isNotif: tab==="Notifications", isRoles: tab==="Roles",
+      photoHint:this.state.photoHint, onChangePhoto:()=>this.setState({ photoHint:"Choose a JPG or PNG under 2MB." }),
+      sections, integrations,
+      liAdded:this.state.liAdded, liValue:this.state.liValue, liDraft:this.state.liDraft,
+      onLiInput:(e)=>this.setState({ liDraft:e.target.value }),
+      onLiUpdate:()=>this.setState({ liValue:this.state.liDraft, liAdded: !!this.state.liDraft.trim() }),
+      onLiClear:()=>this.setState({ liDraft:"", liValue:"", liAdded:false }),
+      pwCur:this.state.pwCur, pwNew:this.state.pwNew, pwCon:this.state.pwCon,
+      curType:this.state.curShow?"text":"password", newType:this.state.newShow?"text":"password",
+      curEye:this.svg(this.state.curShow?["M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"]:["M2 2l20 20","M6.6 6.6A13 13 0 0 0 2 12s3.5 7 10 7a9 9 0 0 0 3.4-.7","M9.9 4.2A9 9 0 0 1 12 4c6.5 0 10 8 10 8a13 13 0 0 1-2.2 2.9"],18,"currentColor"),
+      newEye:this.svg(this.state.newShow?["M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"]:["M2 2l20 20","M6.6 6.6A13 13 0 0 0 2 12s3.5 7 10 7a9 9 0 0 0 3.4-.7","M9.9 4.2A9 9 0 0 1 12 4c6.5 0 10 8 10 8a13 13 0 0 1-2.2 2.9"],18,"currentColor"),
+      onPwCur:(e)=>this.setState({pwCur:e.target.value,pwMsg:""}),
+      onPwNew:(e)=>this.setState({pwNew:e.target.value,pwMsg:""}),
+      onPwCon:(e)=>this.setState({pwCon:e.target.value,pwMsg:""}),
+      onCurEye:()=>this.setState({curShow:!this.state.curShow}),
+      onNewEye:()=>this.setState({newShow:!this.state.newShow}),
+      pwReqs, pwMsg:this.state.pwMsg,
+      pwMsgStyle:`font-size:13px;letter-spacing:-0.02em;color:${this.state.pwErr?"rgb(200,55,55)":"rgb(28,140,80)"};`,
+      pwSaveStyle:`font-family:inherit;font-size:14px;font-weight:600;letter-spacing:-0.03em;color:#fff;border:none;padding:12px 22px;border-radius:11px;transition:filter .12s;background:${pwValid?"rgb(138,56,245)":"rgb(201,180,236)"};cursor:${pwValid?"pointer":"not-allowed"};`,
+      onPwSave:savePw,
+      notifEmpty:this.state.notif==="empty", notifReady:this.state.notif==="ready",
+      onCreatePrefs:()=>this.setState({ notif:"ready" }), prefs,
+      roleCards,
+    };
+  }
+}
+</script>
+</body>
+</html>

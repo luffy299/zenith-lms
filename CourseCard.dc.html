@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</helmet>
+<a href="{{ href }}" class="ccard" style="position:relative;display:block;text-decoration:none;color:inherit;width:100%;height:210px;border-radius:27px;background:#fff;box-shadow:inset 0 0 0 0.5px rgb(218,218,218);overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif;transition:transform .15s,box-shadow .15s;">
+  <div style="position:absolute;right:-38px;top:-6px;width:190px;height:calc(100% + 46px);background:url(./assets/instructor.png) center top/cover no-repeat;"></div>
+
+  <div style="position:absolute;left:22px;top:15px;right:150px;">
+    <div style="font-size:12px;letter-spacing:-0.06em;color:#000;">{{ code }}</div>
+    <div style="font-size:18px;font-weight:500;line-height:19px;letter-spacing:-0.06em;color:#000;margin-top:5px;">{{ title }}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+      <span style="font-size:12px;letter-spacing:-0.04em;color:#000;padding:3px 12px;border-radius:14px;box-shadow:inset 0 0 0 0.5px rgb(0,0,0);white-space:nowrap;">{{ credits }}</span>
+      <span style="font-size:12px;letter-spacing:-0.04em;color:#000;padding:3px 12px;border-radius:14px;box-shadow:inset 0 0 0 0.5px rgb(0,0,0);white-space:nowrap;">{{ sem }}</span>
+      <sc-if value="{{ topics }}" hint-placeholder-val="{{ true }}">
+        <span style="font-size:12px;letter-spacing:-0.04em;color:#000;padding:3px 12px;border-radius:14px;box-shadow:inset 0 0 0 0.5px rgb(0,0,0);white-space:nowrap;">{{ topics }}</span>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:23px;bottom:26px;width:250px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;">
+      <span style="font-size:12px;letter-spacing:-0.04em;color:#000;">Progress</span>
+      <span style="font-size:12px;letter-spacing:-0.04em;color:#000;">{{ progress }}%</span>
+    </div>
+    <div style="height:6px;border-radius:23px;background:#fff;box-shadow:inset 0 0 0 1px rgb(218,218,218);overflow:hidden;">
+      <div style="height:100%;width:{{ progress }}%;border-radius:23px;background:linear-gradient(90deg,rgb(95,183,234),rgb(107,131,206) 32.69%,rgb(101,70,162) 68.75%,rgb(74,45,132));"></div>
+    </div>
+  </div>
+
+  <div style="position:absolute;right:0;bottom:0;">
+    <svg width="292" height="57" viewBox="0 0 292 57" fill="#fff" style="display:block;">
+      <path d="M 292 28.5 C 292 44.24 279.24 57 263.5 57 L 14.425 57 C 6.458 57 0 50.542 0 42.575 C 0 34.608 6.458 28.149 14.425 28.149 L 165.296 28.149 C 173.07 28.149 179.371 21.848 179.371 14.075 C 179.371 6.301 185.673 0 193.446 0 L 263.5 0 C 279.24 0 292 12.76 292 28.5 Z"/>
+    </svg>
+    <div style="position:absolute;right:14px;bottom:8px;text-align:right;line-height:1.15;">
+      <div style="font-size:14px;font-weight:500;letter-spacing:-0.06em;color:#000;">{{ instructor }}</div>
+      <div style="font-size:11px;font-weight:500;letter-spacing:-0.03em;color:rgb(80,80,88);">{{ uni }}</div>
+    </div>
+  </div>
+
+  <div class="ccard-arrow" style="position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:50%;background:rgb(249,246,246);box-shadow:inset 0 0 0 0.5px rgb(218,218,218);display:flex;align-items:center;justify-content:center;">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+  </div>
+</a>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:360,&quot;height&quot;:210},&quot;code&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;ZAICS01&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Introduction to Programming&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;credits&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;4 credits&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;sem&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Sem 1&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;topics&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;progress&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:50,&quot;tsType&quot;:&quot;number&quot;},&quot;instructor&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Mannat Krishan&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;uni&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;IIT BHU&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;href&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;#&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      href: this.props.href ?? "#",
+      code: this.props.code ?? "ZAICS01",
+      title: this.props.title ?? "Introduction to Programming",
+      credits: this.props.credits ?? "4 credits",
+      sem: this.props.sem ?? "Sem 1",
+      topics: this.props.topics ?? "",
+      progress: this.props.progress ?? 50,
+      instructor: this.props.instructor ?? "Mannat Krishan",
+      uni: this.props.uni ?? "IIT BHU",
+    };
+  }
+}
+</script>
+</body>
+</html>

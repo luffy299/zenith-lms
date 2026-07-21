@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;background:rgb(13,13,18);color:rgb(230,230,236)}
+  a{text-decoration:none;color:inherit}
+  .hbtn:hover{background:rgba(255,255,255,0.06)}
+  .run:hover{filter:brightness(1.08)}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.12);border-radius:20px}
+  ::-webkit-scrollbar-track{background:transparent}
+  .code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:15px;line-height:30px;}
+</style>
+</helmet>
+<div style="display:flex;flex-direction:column;height:100vh;min-width:900px;background:rgb(13,13,18);">
+
+  <!-- TOP BAR -->
+  <div style="flex:none;height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid rgba(255,255,255,0.08);">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <a href="CoursePractice.dc.html" class="hbtn" style="width:40px;height:40px;border-radius:11px;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;transition:background .12s;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></a>
+      <a href="CoursePractice.dc.html" class="hbtn" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 16px;border-radius:11px;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.12);font-size:15px;font-weight:500;letter-spacing:-0.03em;transition:background .12s;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg>Question List</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button class="hbtn" onClick="{{ onPrev }}" style="width:36px;height:36px;border-radius:9px;background:transparent;border:none;color:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.12);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .12s;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <span style="font-size:15px;font-weight:500;letter-spacing:-0.02em;min-width:60px;text-align:center;">{{ qNum }}/100</span>
+      <button class="hbtn" onClick="{{ onNext }}" style="width:36px;height:36px;border-radius:9px;background:transparent;border:none;color:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.12);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .12s;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button class="run" style="display:flex;align-items:center;gap:9px;height:42px;padding:0 20px;border-radius:11px;border:none;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;letter-spacing:-0.03em;color:#fff;background:linear-gradient(135deg,rgb(138,56,245),rgb(110,80,220));transition:filter .12s;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Submit Question</button>
+      <button class="hbtn" style="display:flex;align-items:center;gap:9px;height:42px;padding:0 20px;border-radius:11px;background:transparent;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;letter-spacing:-0.03em;color:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.14);transition:background .12s;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V4s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>Submit Practice</button>
+    </div>
+  </div>
+
+  <!-- SPLIT -->
+  <div ref="{{ setSplit }}" style="flex:1;display:flex;min-height:0;">
+
+    <!-- LEFT: QUESTION -->
+    <div style="flex:0 0 {{ leftPct }}%;min-width:0;display:flex;flex-direction:column;">
+      <div style="flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 26px;height:56px;border-bottom:1px solid rgba(255,255,255,0.08);">
+        <div style="display:flex;gap:26px;height:100%;align-items:center;">
+          <sc-for list="{{ leftTabs }}" as="t" hint-placeholder-count="3">
+            <div onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}</div>
+          </sc-for>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:12px;font-weight:600;letter-spacing:-0.02em;color:rgb(190,150,250);background:rgba(138,56,245,0.14);padding:5px 12px;border-radius:999px;">1 points</span>
+          <span style="font-size:12px;font-weight:600;letter-spacing:-0.02em;color:rgb(240,120,120);background:rgba(240,80,80,0.12);padding:5px 12px;border-radius:999px;">Hard</span>
+        </div>
+      </div>
+
+      <div style="flex:1;overflow-y:auto;padding:28px 30px 60px;">
+        <sc-if value="{{ isQuestion }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <div style="font-size:24px;font-weight:700;letter-spacing:-0.04em;margin-bottom:20px;">2. Woodcutters</div>
+            <p style="font-size:15px;line-height:1.65;color:rgb(200,200,210);text-wrap:pretty;">There are <span style="{{ chip }}">n</span> trees in a row, each at a distinct position. Tree <span style="{{ chip }}">i</span> is at position <span style="{{ chip }}">x_i</span> with height <span style="{{ chip }}">h_i</span>. A tree can be felled left (its top lands at <span style="{{ chip }}">x_i − h_i</span>) or right (top at <span style="{{ chip }}">x_i + h_i</span>), but a felled tree cannot overlap with any other tree trunk or previously felled tree.</p>
+            <p style="font-size:15px;line-height:1.65;color:rgb(200,200,210);margin-top:16px;">Find the <strong style="color:#fff;">maximum number of trees</strong> that can be felled.</p>
+            <div style="font-size:17px;font-weight:600;letter-spacing:-0.03em;margin:26px 0 10px;">Input</div>
+            <p style="font-size:15px;line-height:1.65;color:rgb(200,200,210);">Line 1: a single integer <span style="{{ chip }}">n</span>.</p>
+            <p style="font-size:15px;line-height:1.65;color:rgb(200,200,210);margin-top:10px;">Lines 2 to n+1: two integers per line — <span style="{{ chip }}">x_i</span> and <span style="{{ chip }}">h_i</span> (position and height, given in order of strictly increasing position).</p>
+            <div style="font-size:17px;font-weight:600;letter-spacing:-0.03em;margin:26px 0 10px;">Output</div>
+            <p style="font-size:15px;line-height:1.65;color:rgb(200,200,210);">A single integer: the maximum number of trees that can be felled.</p>
+            <div style="font-size:17px;font-weight:600;letter-spacing:-0.03em;margin:26px 0 12px;">Example</div>
+            <div style="font-size:14px;font-weight:600;margin-bottom:8px;">Input:</div>
+            <div class="code" style="font-size:13px;line-height:1.6;background:rgba(120,110,220,0.12);color:rgb(190,180,250);padding:10px 14px;border-radius:8px;display:inline-block;">5 1 2 2 1 5 10 10 9 19 1</div>
+            <div style="font-size:14px;font-weight:600;margin:16px 0 8px;">Output:</div>
+            <div class="code" style="font-size:13px;background:rgba(120,110,220,0.12);color:rgb(190,180,250);padding:8px 14px;border-radius:8px;display:inline-block;">3</div>
+            <p style="font-size:13.5px;line-height:1.6;color:rgb(160,160,172);font-style:italic;margin-top:16px;">Explanation: Tree 1 (x=1,h=2): fall left to −1 → ok. Tree 2 (x=2,h=1): fall left would reach 1 (trunk of tree 1) → blocked; fall right to 3 &lt; 5 → ok. Tree 3 (x=5,h=10): fall right reaches 15 → blocked. Tree 4 (x=10,h=9): fall right to 19 → blocked. Tree 5 (x=19,h=1): fall right to 20 → ok. Total: 3.</p>
+            <div style="font-size:17px;font-weight:600;letter-spacing:-0.03em;margin:26px 0 10px;">Constraints</div>
+            <p style="font-size:15px;line-height:1.65;color:rgb(200,200,210);">1 ≤ n ≤ 10⁵ · 1 ≤ x_i, h_i ≤ 10⁹ · positions strictly increasing.</p>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isExplain }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:15px;line-height:1.7;color:rgb(200,200,210);">
+            <div style="font-size:18px;font-weight:600;color:#fff;margin-bottom:12px;">Approach — greedy from the left</div>
+            <p>Process trees left to right. Always try to fell each tree <strong style="color:#fff;">left</strong> first (into the free gap after the previous tree); if that overlaps, try <strong style="color:#fff;">right</strong>; otherwise leave it standing. Felling left never limits future trees more than felling right, so the greedy choice is optimal.</p>
+            <p style="margin-top:14px;">Track the rightmost occupied coordinate as you go. This runs in O(n) time and O(1) extra space.</p>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isSubs }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <sc-for list="{{ submissions }}" as="s" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.08);">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <span style="{{ s.badge }}">{{ s.status }}</span>
+                  <span style="font-size:14px;color:rgb(200,200,210);">{{ s.lang }}</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:18px;font-size:13px;color:rgb(150,150,162);">
+                  <span>{{ s.runtime }}</span><span>{{ s.when }}</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+
+    <div onMouseDown="{{ onVDown }}" style="flex:none;width:6px;cursor:col-resize;background:rgba(255,255,255,0.08);"></div>
+
+    <!-- RIGHT: EDITOR -->
+    <div ref="{{ setRight }}" style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;">
+      <div style="flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 24px;height:56px;border-bottom:1px solid rgba(255,255,255,0.08);">
+        <span class="code" style="font-size:13px;font-weight:500;letter-spacing:0.04em;color:rgb(160,160,172);">SOLUTION.PY</span>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="hbtn" style="width:34px;height:34px;border-radius:9px;background:transparent;border:none;color:rgb(180,180,190);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .12s;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.5 15a9 9 0 1 0 2.1-9.4L1 10"/></svg></button>
+          <div style="position:relative;">
+            <select style="appearance:none;background:rgba(255,255,255,0.05);color:inherit;border:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.14);border-radius:9px;padding:8px 34px 8px 14px;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;">
+              <option>Python</option><option>C++</option><option>Java</option><option>JavaScript</option>
+            </select>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgb(160,160,172)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;right:11px;top:50%;transform:translateY(-50%);pointer-events:none;"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <button class="run" onClick="{{ onRun }}" style="width:40px;height:38px;border-radius:9px;border:none;cursor:pointer;background:rgb(34,160,90);color:#fff;display:flex;align-items:center;justify-content:center;transition:filter .12s;"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
+          <button class="hbtn" style="display:flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:9px;background:transparent;border:none;color:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.14);cursor:pointer;font-family:inherit;font-size:13px;font-weight:500;transition:background .12s;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Save</button>
+        </div>
+      </div>
+
+      <div style="flex:1;min-height:0;display:flex;overflow:auto;background:rgb(15,15,21);">
+        <div class="code" style="flex:none;padding:18px 14px 18px 20px;text-align:right;color:rgb(90,90,102);user-select:none;">
+          <sc-for list="{{ lineNos }}" as="ln" hint-placeholder-count="18">
+            <div>{{ ln }}</div>
+          </sc-for>
+        </div>
+        <pre class="code" style="flex:1;padding:18px 20px;color:rgb(220,220,228);white-space:pre;overflow:visible;"><span style="color:rgb(198,120,221)">import</span> sys
+
+data = sys.stdin.<span style="color:rgb(224,108,117)">buffer</span>.read().split()
+n = <span style="color:rgb(97,175,239)">int</span>(data[<span style="color:rgb(209,154,102)">0</span>])
+
+trees = []
+idx = <span style="color:rgb(209,154,102)">1</span>
+
+<span style="color:rgb(198,120,221)">for</span> _ <span style="color:rgb(198,120,221)">in</span> <span style="color:rgb(97,175,239)">range</span>(n):
+    x = <span style="color:rgb(97,175,239)">int</span>(data[idx]); h = <span style="color:rgb(97,175,239)">int</span>(data[idx + <span style="color:rgb(209,154,102)">1</span>]); idx += <span style="color:rgb(209,154,102)">2</span>
+    trees.append((x, h))
+
+    <span style="color:rgb(126,180,120);font-style:italic">#  Write your solution here </span>
+
+<span style="color:rgb(97,175,239)">print</span>(count)</pre>
+      </div>
+
+      <div onMouseDown="{{ onHDown }}" style="flex:none;height:6px;cursor:row-resize;background:rgba(255,255,255,0.08);"></div>
+      <div style="flex:none;height:{{ bottomH }}px;display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,0.08);">
+        <div style="display:flex;gap:26px;padding:0 24px;height:50px;align-items:center;">
+          <sc-for list="{{ bottomTabs }}" as="t" hint-placeholder-count="3">
+            <div onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}</div>
+          </sc-for>
+        </div>
+        <div style="flex:1;min-height:0;overflow-y:auto;padding:0 24px 20px;">
+          <sc-if value="{{ isOutput }}" hint-placeholder-val="{{ true }}">
+            <sc-if value="{{ ran }}" hint-placeholder-val="{{ false }}">
+              <div class="code" style="font-size:14px;color:rgb(120,220,150);">✓ Accepted · Output: 3 · Runtime 48 ms</div>
+            </sc-if>
+            <sc-if value="{{ notRan }}" hint-placeholder-val="{{ true }}">
+              <div style="height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:rgb(110,110,122);">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                <span style="font-size:14px;letter-spacing:-0.02em;">Run your code to see results</span>
+              </div>
+            </sc-if>
+          </sc-if>
+          <sc-if value="{{ isCustom }}" hint-placeholder-val="{{ false }}">
+            <textarea placeholder="Enter custom stdin…" class="code" style="width:100%;height:120px;margin-top:12px;resize:none;background:rgb(18,18,25);color:rgb(220,220,228);border:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.1);border-radius:10px;padding:12px 14px;font-size:13px;outline:none;"></textarea>
+          </sc-if>
+          <sc-if value="{{ isTests }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+              <sc-for list="{{ testCases }}" as="tc" hint-placeholder-count="2">
+                <div style="display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.08);">
+                  <span style="{{ tc.badge }}">Case {{ tc.n }}</span>
+                  <span class="code" style="font-size:12.5px;color:rgb(170,170,182);">in: {{ tc.in }}</span>
+                  <span class="code" style="font-size:12.5px;color:rgb(130,200,150);">out: {{ tc.out }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { left: "Question", bottom: "Output", qNum: 2, ran: false, leftPct: 50, bottomH: 200 };
+  setSplit = (el) => { this.split = el; };
+  setRight = (el) => { this.rightPane = el; };
+  startDrag(move) {
+    const up = () => { document.removeEventListener("mousemove", move); document.removeEventListener("mouseup", up); document.body.style.userSelect = ""; };
+    document.body.style.userSelect = "none";
+    document.addEventListener("mousemove", move);
+    document.addEventListener("mouseup", up);
+  }
+  onVDown = (e) => {
+    e.preventDefault();
+    this.startDrag((ev) => {
+      if (!this.split) return;
+      const r = this.split.getBoundingClientRect();
+      const pct = ((ev.clientX - r.left) / r.width) * 100;
+      this.setState({ leftPct: Math.max(28, Math.min(72, pct)) });
+    });
+  };
+  onHDown = (e) => {
+    e.preventDefault();
+    this.startDrag((ev) => {
+      if (!this.rightPane) return;
+      const r = this.rightPane.getBoundingClientRect();
+      const h = r.bottom - ev.clientY;
+      this.setState({ bottomH: Math.max(90, Math.min(r.height - 170, h)) });
+    });
+  };
+  renderVals() {
+    const lt = (label) => {
+      const on = label === this.state.left;
+      return { label, onClick: () => this.setState({ left: label }),
+        style: `font-size:15px;font-weight:${on?600:500};letter-spacing:-0.03em;color:${on?"#fff":"rgb(140,140,152)"};cursor:pointer;height:100%;display:flex;align-items:center;box-shadow:${on?"inset 0 -2px 0 rgb(138,56,245)":"none"};` };
+    };
+    const bt = (label) => {
+      const on = label === this.state.bottom;
+      return { label, onClick: () => this.setState({ bottom: label }),
+        style: `font-size:14px;font-weight:${on?600:500};letter-spacing:-0.02em;color:${on?"rgb(190,150,250)":"rgb(140,140,152)"};cursor:pointer;height:100%;display:flex;align-items:center;box-shadow:${on?"inset 0 -2px 0 rgb(138,56,245)":"none"};` };
+    };
+    return {
+      leftPct: this.state.leftPct, bottomH: this.state.bottomH,
+      setSplit: this.setSplit, setRight: this.setRight, onVDown: this.onVDown, onHDown: this.onHDown,
+      chip: "font-family:'JetBrains Mono',monospace;font-size:12.5px;color:rgb(190,180,250);background:rgba(120,110,220,0.16);padding:1px 7px;border-radius:5px;",
+      leftTabs: ["Question","Explain","Submissions"].map(lt),
+      bottomTabs: ["Output","Custom Input","Test Cases"].map(bt),
+      isQuestion: this.state.left==="Question", isExplain: this.state.left==="Explain", isSubs: this.state.left==="Submissions",
+      isOutput: this.state.bottom==="Output", isCustom: this.state.bottom==="Custom Input", isTests: this.state.bottom==="Test Cases",
+      lineNos: Array.from({length:18}, (_,i)=>i+1),
+      qNum: this.state.qNum,
+      onPrev: () => this.setState({ qNum: Math.max(1, this.state.qNum-1) }),
+      onNext: () => this.setState({ qNum: Math.min(100, this.state.qNum+1) }),
+      onRun: () => this.setState({ ran: true, bottom: "Output" }),
+      ran: this.state.ran, notRan: !this.state.ran,
+      submissions: [
+        { status:"Accepted", lang:"Python", runtime:"48 ms", when:"2h ago", badge:"font-size:12px;font-weight:600;color:rgb(120,220,150);background:rgba(34,160,90,0.16);padding:4px 11px;border-radius:999px;" },
+        { status:"Wrong Answer", lang:"Python", runtime:"—", when:"3h ago", badge:"font-size:12px;font-weight:600;color:rgb(240,120,120);background:rgba(240,80,80,0.14);padding:4px 11px;border-radius:999px;" },
+        { status:"Accepted", lang:"C++", runtime:"12 ms", when:"1d ago", badge:"font-size:12px;font-weight:600;color:rgb(120,220,150);background:rgba(34,160,90,0.16);padding:4px 11px;border-radius:999px;" },
+      ],
+      testCases: [
+        { n:1, in:"5 1 2 2 1 5 10 10 9 19 1", out:"3", badge:"font-size:11px;font-weight:600;color:rgb(190,150,250);background:rgba(138,56,245,0.16);padding:3px 10px;border-radius:999px;flex:none;" },
+        { n:2, in:"3 1 1 3 3 6 2", out:"3", badge:"font-size:11px;font-weight:600;color:rgb(190,150,250);background:rgba(138,56,245,0.16);padding:3px 10px;border-radius:999px;flex:none;" },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;color:#000;background:#fff}
+  a{text-decoration:none}
+  .navbtn:hover{background:rgb(245,245,247)}
+  .cls:hover{filter:brightness(0.97)}
+  ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:rgb(223,223,223);border-radius:20px}
+</style>
+</helmet>
+<div style="display:flex;min-height:100vh;width:100%;background:#fff;">
+  <dc-import name="Sidebar" active="Timetable" hint-size="320px,100vh" style="flex:none;"></dc-import>
+
+  <main style="flex:1;min-width:0;background:rgb(245,245,245);box-shadow:inset 1px 0 0 rgb(218,218,218);padding:52px clamp(28px,4vw,54px) 60px;">
+    <h1 style="font-size:40px;font-weight:400;letter-spacing:-0.07em;line-height:1;color:#000;">Timetable</h1>
+    <p style="font-size:13px;letter-spacing:-0.04em;color:rgb(109,108,119);margin-top:12px;margin-bottom:28px;">Your weekly class schedule across all courses.</p>
+
+    <div style="border-radius:31px;background:#fff;box-shadow:inset 0 0 0 1px rgb(223,223,223);padding:26px 30px 30px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px;">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <button class="navbtn" onClick="{{ onPrev }}" style="width:40px;height:40px;border-radius:50%;border:none;background:#fff;box-shadow:inset 0 0 0 1px rgb(223,223,223);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#111;transition:background .12s;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <div style="font-size:19px;font-weight:600;letter-spacing:-0.05em;min-width:210px;text-align:center;">{{ weekLabel }}</div>
+          <button class="navbtn" onClick="{{ onNext }}" style="width:40px;height:40px;border-radius:50%;border:none;background:#fff;box-shadow:inset 0 0 0 1px rgb(223,223,223);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#111;transition:background .12s;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+        <button class="navbtn" onClick="{{ onToday }}" style="font-family:inherit;font-size:13px;font-weight:600;letter-spacing:-0.03em;color:#111;background:#fff;box-shadow:inset 0 0 0 1px rgb(223,223,223);border:none;padding:9px 18px;border-radius:999px;cursor:pointer;transition:background .12s;">Today</button>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <div style="min-width:820px;">
+          <div style="display:flex;gap:8px;margin-bottom:8px;">
+            <div style="width:64px;flex:none;"></div>
+            <sc-for list="{{ days }}" as="d" hint-placeholder-count="6">
+              <div style="{{ d.headStyle }}">
+                <div style="font-size:13px;font-weight:600;letter-spacing:-0.03em;">{{ d.name }}</div>
+                <div style="font-size:12px;letter-spacing:-0.03em;opacity:0.7;margin-top:2px;">{{ d.date }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+            <div style="display:flex;gap:8px;margin-bottom:8px;">
+              <div style="width:64px;flex:none;font-size:12px;letter-spacing:-0.03em;color:rgb(150,150,158);padding-top:6px;text-align:right;">{{ r.time }}</div>
+              <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="6">
+                <div style="flex:1;min-width:0;min-height:72px;border-radius:14px;background:rgb(249,249,250);box-shadow:inset 0 0 0 1px rgb(238,238,240);padding:3px;">
+                  <sc-if value="{{ c.block }}" hint-placeholder-val="{{ false }}">
+                    <div class="cls" style="{{ c.style }}">
+                      <div style="font-size:12.5px;font-weight:600;letter-spacing:-0.03em;line-height:1.15;">{{ c.title }}</div>
+                      <div style="font-size:11px;letter-spacing:-0.02em;opacity:0.85;margin-top:4px;">{{ c.sub }}</div>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:944}}">
+class Component extends DCLogic {
+  state = { offset: 0 };
+  renderVals() {
+    const courses = {
+      prog: { name:"Intro to Programming", fg:"rgb(35,84,170)", bg:"rgba(47,106,207,0.12)" },
+      math: { name:"Mathematic II", fg:"rgb(84,52,140)", bg:"rgba(101,70,162,0.13)" },
+      full: { name:"FullStack Dev", fg:"rgb(40,96,150)", bg:"rgba(70,140,200,0.14)" },
+      diff: { name:"Differential Eq.", fg:"rgb(60,36,110)", bg:"rgba(74,45,132,0.13)" },
+    };
+    // schedule[dayIndex 0..5][time] = {course, room}
+    const S = {
+      0:{ "09:00":{c:"prog",room:"Room A-101"}, "11:00":{c:"math",room:"Room B-204"} },
+      1:{ "10:00":{c:"full",room:"Lab 3"}, "14:00":{c:"diff",room:"Room A-101"} },
+      2:{ "09:00":{c:"math",room:"Room B-204"}, "12:00":{c:"diff",room:"Room A-101"} },
+      3:{ "11:00":{c:"prog",room:"Room A-101"}, "15:00":{c:"full",room:"Lab 3"} },
+      4:{ "10:00":{c:"full",room:"Lab 3"}, "15:00":{c:"diff",room:"Room A-101"} },
+      5:{ "10:00":{c:"math",room:"Room B-204"} },
+    };
+    const times = ["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00"];
+    const dayNames = ["Mon","Tue","Wed","Thu","Fri","Sat"];
+    const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+    const base = new Date(2026, 6, 20); // Mon 20 Jul 2026
+    const off = this.state.offset;
+    const today = new Date(2026, 6, 21); today.setHours(0,0,0,0);
+
+    const days = dayNames.map((nm, i) => {
+      const dt = new Date(base); dt.setDate(base.getDate() + off*7 + i);
+      const isToday = dt.getTime() === today.getTime();
+      return {
+        name: nm, date: dt.getDate() + " " + months[dt.getMonth()], isToday,
+        headStyle: `flex:1;min-width:0;text-align:center;padding:8px 4px;border-radius:12px;`
+          + (isToday ? "background:rgb(25,23,61);color:#fff;" : "color:#111;"),
+      };
+    });
+
+    const first = new Date(base); first.setDate(base.getDate() + off*7);
+    const last = new Date(base); last.setDate(base.getDate() + off*7 + 5);
+    const weekLabel = `${first.getDate()} – ${last.getDate()} ${months[last.getMonth()]} ${last.getFullYear()}`;
+
+    const rows = times.map(t => ({
+      time: t,
+      cells: dayNames.map((_, di) => {
+        const slot = S[di] && S[di][t];
+        if (!slot) return { block: false };
+        const c = courses[slot.c];
+        return {
+          block: true, title: c.name, sub: t + " · " + slot.room,
+          style: `height:100%;border-radius:12px;background:${c.bg};color:${c.fg};padding:10px 12px;cursor:pointer;transition:filter .12s;`,
+        };
+      }),
+    }));
+
+    return {
+      days, rows, weekLabel,
+      onPrev: () => this.setState({ offset: this.state.offset - 1 }),
+      onNext: () => this.setState({ offset: this.state.offset + 1 }),
+      onToday: () => this.setState({ offset: 0 }),
+    };
+  }
+}
+</script>
+</body>
+</html>

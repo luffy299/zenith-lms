@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;color:#000;background:#fff}
+  a{text-decoration:none}
+  .nrow:hover{background:rgb(249,249,250)}
+  .ghost:hover{background:rgb(245,245,247)}
+  ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:rgb(223,223,223);border-radius:20px}
+</style>
+</helmet>
+<div style="display:flex;min-height:100vh;width:100%;background:#fff;">
+  <dc-import name="Sidebar" active="Notifications" hint-size="320px,100vh" style="flex:none;"></dc-import>
+
+  <main style="flex:1;min-width:0;background:rgb(245,245,245);box-shadow:inset 1px 0 0 rgb(218,218,218);padding:52px clamp(28px,4vw,54px) 60px;">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px;">
+      <div>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <h1 style="font-size:40px;font-weight:400;letter-spacing:-0.07em;line-height:1;color:#000;">Notifications</h1>
+          <sc-if value="{{ hasUnread }}" hint-placeholder-val="{{ true }}">
+            <span style="font-size:13px;font-weight:600;letter-spacing:-0.02em;color:#fff;background:rgb(47,106,207);padding:4px 12px;border-radius:999px;">{{ unreadCount }} new</span>
+          </sc-if>
+        </div>
+        <p style="font-size:13px;letter-spacing:-0.04em;color:rgb(109,108,119);margin-top:12px;">Assignments, grades, classes, and campus updates.</p>
+      </div>
+      <button class="ghost" onClick="{{ onMarkAll }}" style="font-family:inherit;font-size:13px;font-weight:600;letter-spacing:-0.03em;color:#111;background:#fff;box-shadow:inset 0 0 0 1px rgb(223,223,223);border:none;padding:10px 18px;border-radius:999px;cursor:pointer;transition:background .12s;">Mark all as read</button>
+    </div>
+
+    <div style="display:flex;gap:3px;padding:4px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgb(223,223,223);width:fit-content;margin-bottom:22px;">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2">
+        <button onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}</button>
+      </sc-for>
+    </div>
+
+    <div style="border-radius:31px;background:#fff;box-shadow:inset 0 0 0 1px rgb(223,223,223);padding:12px 16px;max-width:900px;">
+      <sc-if value="{{ hasRows }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;">
+          <sc-for list="{{ rows }}" as="n" hint-placeholder-count="6">
+            <div class="nrow" onClick="{{ n.onClick }}" style="{{ n.rowStyle }}">
+              <div style="{{ n.iconStyle }}">
+                <sc-if value="{{ n.isAssignment }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5V20.5"/></svg></sc-if>
+                <sc-if value="{{ n.isGrade }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></sc-if>
+                <sc-if value="{{ n.isEvent }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><line x1="3" y1="10" x2="21" y2="10"/></svg></sc-if>
+                <sc-if value="{{ n.isSchedule }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg></sc-if>
+                <sc-if value="{{ n.isStreak }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3 4 4.5 4 8a4 4 0 0 1-8 0c0-1 .3-1.7.6-2.3C7 8 6 9.5 6 12a6 6 0 0 0 12 0c0-4.5-4-7-6-10Z"/></svg></sc-if>
+                <sc-if value="{{ n.isAnnouncement }}" hint-placeholder-val="{{ true }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1Z"/><path d="M16 9a3 3 0 0 1 0 6"/></svg></sc-if>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:15px;font-weight:{{ n.weight }};letter-spacing:-0.04em;color:#111;">{{ n.title }}</div>
+                <div style="font-size:13px;letter-spacing:-0.03em;color:rgb(109,108,119);margin-top:3px;line-height:1.4;">{{ n.desc }}</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none;">
+                <span style="font-size:12px;letter-spacing:-0.03em;color:rgb(150,150,158);white-space:nowrap;">{{ n.time }}</span>
+                <sc-if value="{{ n.unread }}" hint-placeholder-val="{{ true }}">
+                  <span style="width:9px;height:9px;border-radius:50%;background:rgb(47,106,207);"></span>
+                </sc-if>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+        <div style="text-align:center;padding:56px 0;font-size:15px;letter-spacing:-0.03em;color:rgb(120,120,128);">You're all caught up.</div>
+      </sc-if>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:944}}">
+class Component extends DCLogic {
+  state = {
+    tab: "All",
+    items: [
+      { id:1, type:"assignment", title:"New assignment posted", desc:"Integrating Factor Problem Set is due 12 Aug.", time:"2h ago", read:false },
+      { id:2, type:"grade", title:"Your assignment was graded", desc:"ODE Modelling Assignment — you scored 27/30.", time:"5h ago", read:false },
+      { id:3, type:"event", title:"Ascension Zenith orientation", desc:"Orientation program for first years on 04 Aug.", time:"1d ago", read:false },
+      { id:4, type:"schedule", title:"Class starting soon", desc:"Differential Equations with Mannat Krishan at 12:40 pm.", time:"1d ago", read:true },
+      { id:5, type:"streak", title:"12-day streak", desc:"You're on a roll — solve today's challenge to keep it alive.", time:"2d ago", read:true },
+      { id:6, type:"announcement", title:"Library hours extended", desc:"Open until midnight through the exam period.", time:"3d ago", read:true },
+    ],
+  };
+  renderVals() {
+    const svg = (p) => `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+    const meta = {
+      assignment: { fg:"rgb(35,84,170)", bg:"rgba(47,106,207,0.12)", icon: svg('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5V20.5"/>') },
+      grade:      { fg:"rgb(28,140,80)", bg:"rgba(34,170,94,0.13)", icon: svg('<path d="M20 6 9 17l-5-5"/>') },
+      event:      { fg:"rgb(84,52,140)", bg:"rgba(101,70,162,0.13)", icon: svg('<rect x="3" y="4" width="18" height="17" rx="3"/><line x1="3" y1="10" x2="21" y2="10"/>') },
+      schedule:   { fg:"rgb(40,96,150)", bg:"rgba(70,140,200,0.14)", icon: svg('<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/>') },
+      streak:     { fg:"rgb(200,110,50)", bg:"rgba(244,120,71,0.14)", icon: '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3 4 4.5 4 8a4 4 0 0 1-8 0c0-1 .3-1.7.6-2.3C7 8 6 9.5 6 12a6 6 0 0 0 12 0c0-4.5-4-7-6-10Z"/></svg>' },
+      announcement:{ fg:"rgb(90,88,100)", bg:"rgba(120,120,130,0.12)", icon: svg('<path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1Z"/><path d="M16 9a3 3 0 0 1 0 6"/>') },
+    };
+    const tab = this.state.tab;
+    let list = this.state.items.filter(n => tab === "All" || !n.read);
+    const rows = list.map(n => {
+      const m = meta[n.type];
+      return {
+        title: n.title, desc: n.desc, time: n.time, unread: !n.read, weight: n.read ? 500 : 600,
+        isAssignment: n.type==="assignment", isGrade: n.type==="grade", isEvent: n.type==="event",
+        isSchedule: n.type==="schedule", isStreak: n.type==="streak", isAnnouncement: n.type==="announcement",
+        iconStyle: `width:42px;height:42px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;color:${m.fg};background:${m.bg};`,
+        rowStyle: `display:flex;align-items:flex-start;gap:15px;padding:16px 14px;border-radius:16px;cursor:pointer;transition:background .12s;border-bottom:1px solid rgb(243,243,245);`
+          + (n.read ? "" : "background:rgba(47,106,207,0.035);"),
+        onClick: () => this.setState({ items: this.state.items.map(x => x.id === n.id ? { ...x, read: true } : x) }),
+      };
+    });
+    const unreadCount = this.state.items.filter(n => !n.read).length;
+
+    const segA = "border:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;letter-spacing:-0.03em;padding:8px 18px;border-radius:999px;background:rgb(25,23,61);color:#fff;";
+    const segI = "border:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:500;letter-spacing:-0.03em;padding:8px 18px;border-radius:999px;background:transparent;color:rgb(109,108,119);";
+    const tabs = ["All","Unread"].map(t => ({ label:t, onClick:()=>this.setState({tab:t}), style: t===tab?segA:segI }));
+
+    return {
+      tabs, rows, hasRows: rows.length>0, empty: rows.length===0,
+      unreadCount, hasUnread: unreadCount>0,
+      onMarkAll: () => this.setState({ items: this.state.items.map(x => ({ ...x, read:true })) }),
+    };
+  }
+}
+</script>
+</body>
+</html>
